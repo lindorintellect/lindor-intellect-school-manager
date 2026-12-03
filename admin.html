@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administration, RH & Finance | Lindor Intellect Info Tech</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="auth_guard.js"></script>
+</head>
+<body class="bg-slate-100 min-h-screen flex flex-col">
+
+    <!-- Barre Supérieure -->
+    <header class="bg-slate-950 text-white sticky top-0 z-50 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <a href="index.html" class="font-extrabold text-sm sm:text-base tracking-tight">
+                    ← LINDOR <span class="text-cyan-400">INTELLECT</span> INFO TECH
+                </a>
+                <span class="hidden sm:inline-block px-2.5 py-1 rounded-full bg-purple-500/20 text-purple-300 text-[11px] font-extrabold uppercase">
+                    Espace Direction / RH / Finance / Secrétariat
+                </span>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <div class="text-xs text-right hidden sm:block">
+                    <div id="userNomDisplay" class="font-extrabold text-white">Chargement...</div>
+                    <div id="userRoleDisplay" class="text-[11px] text-cyan-400 font-bold"></div>
+                </div>
+                <a href="index.html" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold transition">
+                    Accueil Public
+                </a>
+                <button type="button" onclick="logoutUser()" class="px-3.5 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-extrabold transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Déconnexion</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-8 w-full space-y-6 flex-grow">
+
+        <!-- En-tête Institutionnel -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-wrap items-center justify-between gap-4">
+            <div>
+                <h1 class="text-2xl font-black text-slate-900">Portail de Gestion — Administration, RH & Finance</h1>
+                <p class="text-xs text-slate-500 mt-1">
+                    Lindor Intellect Info Tech | Digital Innovation • PDG : Ing. Lindor Guy Behrmann • Delmas 75, Faustin 1er, Rue Buteau, Village Hall • Tél : 48 58 25 23
+                </p>
+            </div>
+            <div id="mobileUserInfo" class="sm:hidden text-xs font-bold text-slate-700 bg-slate-100 px-3 py-2 rounded-xl"></div>
+        </div>
+
+        <!-- Cartes de Synthèse -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="text-xs font-extrabold text-slate-500 uppercase">Filières & Options</div>
+                <div class="text-2xl font-black text-slate-900 mt-1">13+</div>
+                <div class="text-[11px] text-blue-700 font-bold mt-1">INFO-9M, COSM-6M, SERI-4M, PROG-WEB...</div>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="text-xs font-extrabold text-slate-500 uppercase">Flyers Visibles</div>
+                <div id="statActiveFlyers" class="text-2xl font-black text-emerald-700 mt-1">0</div>
+                <div class="text-[11px] text-slate-500 mt-1">Contrôle manuel exclusif Admin</div>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="text-xs font-extrabold text-slate-500 uppercase">Événements Journal</div>
+                <div id="statLogsCount" class="text-2xl font-black text-purple-700 mt-1">0</div>
+                <div class="text-[11px] text-slate-500 mt-1">Connexions, déconnexions & actions</div>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="text-xs font-extrabold text-slate-500 uppercase">Paiements Mobiles</div>
+                <div class="text-2xl font-black text-amber-600 mt-1">MonCash / NatCash</div>
+                <div class="text-[11px] text-slate-500 mt-1">Bourses complètes & Demi-bourses</div>
+            </div>
+        </div>
+
+        <!-- Navigation par Onglets (Filtrée selon le rôle) -->
+        <div class="flex flex-wrap gap-2 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
+            <button type="button" data-tab="flyers" onclick="switchAdminTab('flyers')"
+                    class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs font-extrabold bg-slate-900 text-white transition">
+                <i class="fa-solid fa-bullhorn mr-1.5 text-amber-400"></i>Flyers Publicitaires (Admin)
+            </button>
+            <button type="button" data-tab="cours" onclick="switchAdminTab('cours')"
+                    class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                <i class="fa-solid fa-book-open mr-1.5 text-blue-600"></i>Ajouter un Cours / Filière
+            </button>
+            <button type="button" data-tab="rh" onclick="switchAdminTab('rh')"
+                    class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                <i class="fa-solid fa-users-gear mr-1.5 text-emerald-600"></i>RH & Secrétariat
+            </button>
+            <button type="button" data-tab="finance" onclick="switchAdminTab('finance')"
+                    class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                <i class="fa-solid fa-coins mr-1.5 text-amber-500"></i>Finance & Paiements
+            </button>
+            <button type="button" data-tab="logs" onclick="switchAdminTab('logs')"
+                    class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                <i class="fa-solid fa-clipboard-list mr-1.5 text-purple-600"></i>Journal d'Activité
+            </button>
+        </div>
+
+        <!-- ONGLET 1 : Gestion des Flyers Publicitaires (Admin uniquement) -->
+        <section id="tab-flyers" class="admin-tab-panel bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+                <div>
+                    <h2 class="text-lg font-extrabold text-slate-900">
+                        <i class="fa-solid fa-bullhorn mr-2 text-amber-500"></i>Gestion des Flyers Publicitaires (Admin uniquement)
+                    </h2>
+                    <p class="text-xs text-slate-500">
+                        Ajoutez de nouveaux flyers, retirez ou masquez les anciens. Aucun flyer ne disparaît tout seul : vous décidez de chaque changement.
+                    </p>
+                </div>
+            </div>
+
+            <form id="flyerForm" onsubmit="handleAddFlyer(event)" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                <div>
+                    <label class="block text-xs font-extrabold text-slate-700 mb-1">Titre du Flyer *</label>
+                    <input type="text" id="flyerTitre" required placeholder="Ex: Session Janvier 2027"
+                           class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white">
+                </div>
+                <div>
+                    <label class="block text-xs font-extrabold text-slate-700 mb-1">Catégorie</label>
+                    <input type="text" id="flyerCategorie" placeholder="Ex: Informatique / Sérigraphie"
+                           class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white">
+                </div>
+                <div>
+                    <label class="block text-xs font-extrabold text-slate-700 mb-1">Chemin image (ex: image/flyer1.png)</label>
+                    <input type="text" id="flyerImagePath" placeholder="image/mon_flyer.png"
+                           class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white">
+                </div>
+                <div>
+                    <label class="block text-xs font-extrabold text-slate-700 mb-1">Ou choisir une image sur le PC</label>
+                    <input type="file" id="flyerFileInput" accept="image/*"
+                           class="w-full text-xs text-slate-600 file:mr-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-slate-900 file:text-white">
+                </div>
+                <div class="sm:col-span-2 lg:col-span-3">
+                    <label class="block text-xs font-extrabold text-slate-700 mb-1">Description courte</label>
+                    <input type="text" id="flyerDesc" placeholder="Détails de la promotion, horaires, bourses..."
+                           class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white">
+                </div>
+                <div class="flex items-end">
+                    <button type="submit" class="w-full py-2.5 px-4 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs transition">
+                        <i class="fa-solid fa-plus mr-1"></i>Publier le Flyer
+                    </button>
+                </div>
+            </form>
+
+            <div id="adminFlyersList" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- ONGLET 2 : Ajouter un Cours / Filière (MySQL api/cours_save.php) -->
+        <section id="tab-cours" class="admin-tab-panel hidden bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+            <div>
+                <h2 class="text-lg font-extrabold text-slate-900">
+                    <i class="fa-solid fa-book-open mr-2 text-blue-600"></i>Ajouter un Nouveau Cours ou Option (MySQL)
+                </h2>
+                <p class="text-xs text-slate-500">Enregistre directement dans la table des cours de <code>bd_lindor_intellect</code>.</p>
+            </div>
+
+            <div id="coursAlert" class="hidden p-3 rounded-xl text-xs font-bold"></div>
+
+            <form id="coursForm" onsubmit="handleSaveCours(event)" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                <div>
+                    <label class="block text-xs font-extrabold text-slate-700 mb-1">Code Option *</label>
+                    <input type="text" id="coursCode" required placeholder="Ex: INFO-9M"
+                           class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white uppercase">
+                </div>
+                <div>
+                    <label class="block text-xs font-extrabold text-slate-700 mb-1">Intitulé du Cours *</label>
+                    <input type="text" id="coursTitre" required placeholder="Ex: Informatique Bureautique"
+                           class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white">
+                </div>
+                <div>
+                    <label class="block text-xs font-extrabold text-slate-700 mb-1">Durée *</label>
+                    <input type="text" id="coursDuree" required placeholder="Ex: 9 Mois"
+                           class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white">
+                </div>
+                <div>
+                    <label class="block text-xs font-extrabold text-slate-700 mb-1">Frais (HTG)</label>
+                    <input type="number" id="coursFrais" placeholder="Ex: 5000"
+                           class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white">
+                </div>
+                <div class="sm:col-span-2 lg:col-span-3">
+                    <label class="block text-xs font-extrabold text-slate-700 mb-1">Description / Modules</label>
+                    <input type="text" id="coursDesc" placeholder="Windows, Word, Excel, Access, PowerPoint, Publisher..."
+                           class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white">
+                </div>
+                <div class="flex items-end">
+                    <button type="submit" id="btnSaveCours" class="w-full py-2.5 px-4 rounded-lg bg-blue-700 hover:bg-blue-800 text-white font-extrabold text-xs transition">
+                        Enregistrer le Cours
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- ONGLET 3 : RH & Secrétariat -->
+        <section id="tab-rh" class="admin-tab-panel hidden bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+            <h2 class="text-lg font-extrabold text-slate-900">
+                <i class="fa-solid fa-users-gear mr-2 text-emerald-600"></i>Ressources Humaines & Secrétariat
+            </h2>
+            <p class="text-xs text-slate-600 leading-relaxed">
+                Gestion du personnel enseignant et administratif, dossiers d'inscription et suivi des présences. Chaque action est enregistrée dans le journal d'activité avec votre nom et votre rôle.
+            </p>
+            <div class="flex flex-wrap gap-3">
+                <button type="button" onclick="recordModuleAction('CONSULTATION_RH', 'Consultation du dossier RH & Secrétariat')"
+                        class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition">
+                    Valider Pointage / Consultation RH
+                </button>
+                <a href="inscription.html" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold transition">
+                    Ouvrir Fiche d'Inscription Étudiant
+                </a>
+            </div>
+        </section>
+
+        <!-- ONGLET 4 : Finance & Paiements -->
+        <section id="tab-finance" class="admin-tab-panel hidden bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+            <h2 class="text-lg font-extrabold text-slate-900">
+                <i class="fa-solid fa-coins mr-2 text-amber-500"></i>Comptabilité & Finance (MonCash / NatCash)
+            </h2>
+            <p class="text-xs text-slate-600 leading-relaxed">
+                Suivi des encaissements, vérifications MonCash / NatCash, gestion des bourses complètes et demi-bourses par option.
+            </p>
+            <div class="flex flex-wrap gap-3">
+                <button type="button" onclick="recordModuleAction('VERIFICATION_FINANCE', 'Contrôle des paiements MonCash / NatCash')"
+                        class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition">
+                    Enregistrer Contrôle Finance
+                </button>
+            </div>
+        </section>
+
+        <!-- ONGLET 5 : Journal Complet des Connexions, Déconnexions & Actions -->
+        <section id="tab-logs" class="admin-tab-panel hidden bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <h2 class="text-lg font-extrabold text-slate-900">
+                        <i class="fa-solid fa-clipboard-list mr-2 text-purple-700"></i>Journal d'Activité Complet (Audit Trail)
+                    </h2>
+                    <p class="text-xs text-slate-500">Qui s'est connecté, qui s'est déconnecté, quel est son rôle et quelle action a été réalisée.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="refreshAdminUI()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-800">
+                        Actualiser
+                    </button>
+                    <button type="button" id="clearLogsBtn" onclick="clearAllLogsAsAdmin()" class="hidden px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-xs font-extrabold text-red-700">
+                        Vider le journal
+                    </button>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs">
+                    <thead class="bg-slate-50 text-slate-600 uppercase">
+                        <tr>
+                            <th class="p-3">Date / Heure</th>
+                            <th class="p-3">Utilisateur</th>
+                            <th class="p-3">Rôle</th>
+                            <th class="p-3">Action</th>
+                            <th class="p-3">Détails</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminLogsBody" class="divide-y divide-slate-100"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-950 text-slate-400 text-xs py-6 px-4 mt-auto text-center">
+        © 2026 LINDOR INTELLECT INFO TECH | DIGITAL INNOVATION — PDG : Ing. Lindor Guy Behrmann • Delmas 75, Haïti
+    </footer>
+
+    <script>
+        const CURRENT_ADMIN_USER = requireRole(['ADMIN_PDG', 'ADMIN', 'PDG', 'RH', 'FINANCE', 'SECRETAIRE']);
+
+        function switchAdminTab(tabName) {
+            document.querySelectorAll('.admin-tab-panel').forEach(panel => {
+                panel.classList.toggle('hidden', panel.id !== 'tab-' + tabName);
+            });
+            document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+                const active = btn.getAttribute('data-tab') === tabName;
+                btn.classList.toggle('bg-slate-900', active);
+                btn.classList.toggle('text-white', active);
+                btn.classList.toggle('bg-slate-100', !active);
+                btn.classList.toggle('text-slate-700', !active);
+            });
+        }
+
+        function applyRolePermissions(user) {
+            if (!user) return;
+
+            document.getElementById('userNomDisplay').textContent = user.nom_complet || user.matricule || 'Utilisateur';
+            document.getElementById('userRoleDisplay').textContent = 'Rôle : ' + user.role;
+            document.getElementById('mobileUserInfo').textContent = (user.nom_complet || user.matricule) + ' • ' + user.role;
+
+            const adminFull = isAdminRole(user.role);
+            let allowedTabs = ['logs'];
+
+            if (adminFull) {
+                allowedTabs = ['flyers', 'cours', 'rh', 'finance', 'logs'];
+            } else if (user.role === 'RH' || user.role === 'SECRETAIRE') {
+                allowedTabs = ['rh', 'logs'];
+            } else if (user.role === 'FINANCE') {
+                allowedTabs = ['finance', 'logs'];
+            }
+
+            document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+                const tab = btn.getAttribute('data-tab');
+                btn.classList.toggle('hidden', !allowedTabs.includes(tab));
+            });
+
+            const clearBtn = document.getElementById('clearLogsBtn');
+            if (clearBtn) {
+                clearBtn.classList.toggle('hidden', !adminFull);
+            }
+
+            switchAdminTab(allowedTabs[0]);
+        }
+
+        function recordModuleAction(actionCode, detailText) {
+            const user = getActiveUser();
+            if (!user) return;
+            logActivity(actionCode, detailText, user);
+            refreshAdminUI();
+        }
+
+        async function handleSaveCours(e) {
+            e.preventDefault();
+            const user = getActiveUser();
+            if (!user || !isAdminRole(user.role)) {
+                alert('Seul un Administrateur peut ajouter un cours.');
+                return;
+            }
+
+            const alertBox = document.getElementById('coursAlert');
+            const btn = document.getElementById('btnSaveCours');
+            alertBox.classList.add('hidden');
+            btn.disabled = true;
+
+            const payload = {
+                code: document.getElementById('coursCode').value.trim().toUpperCase(),
+                titre: document.getElementById('coursTitre').value.trim(),
+                duree: document.getElementById('coursDuree').value.trim(),
+                frais: document.getElementById('coursFrais').value.trim() || '0',
+                description: document.getElementById('coursDesc').value.trim()
+            };
+
+            try {
+                const res = await fetch('api/cours_save.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const text = await res.text();
+                let data;
+                try {
+                    data = JSON.parse(text);
+                } catch (_) {
+                    throw new Error(text.replace(/<[^>]*>/g, ' ').trim() || 'Réponse serveur invalide');
+                }
+
+                if (!res.ok || !data.success) {
+                    throw new Error(data.message || 'Erreur lors de l\'enregistrement du cours.');
+                }
+
+                logActivity('AJOUT_COURS', 'Cours ajouté : ' + payload.code + ' - ' + payload.titre, user);
+                alertBox.className = 'p-3 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200';
+                alertBox.textContent = data.message || 'Cours enregistré avec succès.';
+                alertBox.classList.remove('hidden');
+                document.getElementById('coursForm').reset();
+                refreshAdminUI();
+            } catch (err) {
+                alertBox.className = 'p-3 rounded-xl text-xs font-bold bg-red-50 text-red-700 border border-red-200';
+                alertBox.textContent = err.message;
+                alertBox.classList.remove('hidden');
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        function readFileAsDataURL(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function handleAddFlyer(e) {
+            e.preventDefault();
+            const user = getActiveUser();
+            if (!user || !isAdminRole(user.role)) {
+                alert('Seul un Administrateur peut ajouter ou modifier des flyers.');
+                return;
+            }
+
+            const titre = document.getElementById('flyerTitre').value.trim();
+            const categorie = document.getElementById('flyerCategorie').value.trim() || 'Promotion';
+            const description = document.getElementById('flyerDesc').value.trim();
+            let image = document.getElementById('flyerImagePath').value.trim();
+
+            const fileInput = document.getElementById('flyerFileInput');
+            if (fileInput && fileInput.files && fileInput.files[0]) {
+                image = await readFileAsDataURL(fileInput.files[0]);
+            }
+            if (!image) {
+                image = 'image/logo Lindor.Jpg.png';
+            }
+
+            const list = getFlyers();
+            list.unshift({
+                id: 'fly-' + Date.now(),
+                titre,
+                categorie,
+                description,
+                image,
+                badgeColor: 'text-blue-700',
+                actif: true
+            });
+
+            if (saveFlyersAsAdmin(list)) {
+                logActivity('AJOUT_FLYER', 'Nouveau flyer publié : ' + titre, user);
+                document.getElementById('flyerForm').reset();
+                refreshAdminUI();
+                alert('Flyer publié avec succès sur la page d\'accueil.');
+            }
+        }
+
+        function toggleFlyerActif(id) {
+            const user = getActiveUser();
+            if (!user || !isAdminRole(user.role)) return;
+
+            const list = getFlyers().map(f => {
+                if (f.id === id) return Object.assign({}, f, { actif: f.actif === false ? true : false });
+                return f;
+            });
+
+            if (saveFlyersAsAdmin(list)) {
+                logActivity('STATUT_FLYER', 'Changement d\'affichage pour flyer ID ' + id, user);
+                refreshAdminUI();
+            }
+        }
+
+        function deleteFlyer(id) {
+            const user = getActiveUser();
+            if (!user || !isAdminRole(user.role)) return;
+
+            const target = getFlyers().find(f => f.id === id);
+            const list = getFlyers().filter(f => f.id !== id);
+
+            if (saveFlyersAsAdmin(list)) {
+                logActivity('SUPPRESSION_FLYER', 'Flyer retiré : ' + (target ? target.titre : id), user);
+                refreshAdminUI();
+            }
+        }
+
+        function renderAdminFlyers() {
+            const container = document.getElementById('adminFlyersList');
+            if (!container) return;
+
+            const flyers = getFlyers();
+            const activeCount = flyers.filter(f => f.actif !== false).length;
+            const statActive = document.getElementById('statActiveFlyers');
+            if (statActive) statActive.textContent = String(activeCount);
+
+            if (!flyers.length) {
+                container.innerHTML = `<p class="text-xs text-slate-500 col-span-full">Aucun flyer enregistré.</p>`;
+                return;
+            }
+
+            container.innerHTML = flyers.map(f => {
+                const isActif = f.actif !== false;
+                return `
+                <div class="border border-slate-200 rounded-xl p-3 bg-slate-50 flex flex-col justify-between gap-3">
+                    <div>
+                        <img src="${f.image}" alt="${f.titre}" class="w-full h-32 object-cover rounded-lg bg-slate-900 mb-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[10px] font-extrabold uppercase text-blue-700">${f.categorie || ''}</span>
+                            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded ${isActif ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                                ${isActif ? 'VISIBLE' : 'MASQUÉ'}
+                            </span>
+                        </div>
+                        <h4 class="font-extrabold text-xs text-slate-900 mt-1">${f.titre}</h4>
+                        <p class="text-[11px] text-slate-600 mt-0.5">${f.description || ''}</p>
+                    </div>
+                    <div class="flex items-center gap-2 pt-2 border-t border-slate-200">
+                        <button type="button" onclick="toggleFlyerActif('${f.id}')"
+                                class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-bold bg-white hover:bg-slate-100 border border-slate-300 text-slate-800">
+                            ${isActif ? 'Masquer' : 'Afficher'}
+                        </button>
+                        <button type="button" onclick="deleteFlyer('${f.id}')"
+                                class="py-1.5 px-2.5 rounded-lg text-[11px] font-bold bg-red-600 hover:bg-red-700 text-white">
+                            Retirer
+                        </button>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function renderAdminLogs() {
+            const logs = getActivityLogs();
+            const statLogs = document.getElementById('statLogsCount');
+            if (statLogs) statLogs.textContent = String(logs.length);
+
+            const tbody = document.getElementById('adminLogsBody');
+            if (!tbody) return;
+
+            if (!logs.length) {
+                tbody.innerHTML = `<tr><td colspan="5" class="p-4 text-center text-slate-400">Aucune activité enregistrée.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = logs.map(l => `
+                <tr>
+                    <td class="p-3 whitespace-nowrap text-slate-500">${l.heure}</td>
+                    <td class="p-3 font-bold text-slate-900">${l.nom} <span class="font-mono text-[11px] text-slate-500">(${l.matricule})</span></td>
+                    <td class="p-3 font-bold text-purple-700">${l.role}</td>
+                    <td class="p-3"><span class="px-2 py-1 rounded bg-slate-100 font-extrabold text-slate-800">${l.action}</span></td>
+                    <td class="p-3 text-slate-600">${l.detail}</td>
+                </tr>
+            `).join('');
+        }
+
+        function clearAllLogsAsAdmin() {
+            const user = getActiveUser();
+            if (!user || !isAdminRole(user.role)) return;
+            localStorage.setItem(LIIT_LOG_KEY, '[]');
+            logActivity('VIDAGE_JOURNAL', 'Journal d\'activité réinitialisé par l\'Administrateur', user);
+            refreshAdminUI();
+        }
+
+        function refreshAdminUI() {
+            renderAdminFlyers();
+            renderAdminLogs();
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            if (CURRENT_ADMIN_USER) {
+                applyRolePermissions(CURRENT_ADMIN_USER);
+                refreshAdminUI();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard &amp; Opérations | Lindor Intellect Info Tech</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="auth_guard.js"></script>
+    <script src="liit_portal_data.js"></script>
+    <style>
+        * { box-sizing: border-box; }
+        html, body {
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            background: #f8fafc;
+            color: #0f172a;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        header.top-bar {
+            background: #020617;
+            color: #ffffff;
+            border-bottom: 1px solid #1e293b;
+            position: sticky;
+            top: 0;
+            z-index: 40;
+        }
+        .top-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 12px 16px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #ffffff; }
+        .brand img { width: 42px; height: 42px; border-radius: 10px; object-fit: cover; border: 1px solid #334155; background: #06b6d4; }
+        .nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+        .nav-links a, .nav-links button {
+            padding: 7px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #e2e8f0;
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .nav-links a:hover, .nav-links button:hover { color: #22d3ee; border-color: #22d3ee; }
+
+        .wrap { max-width: 1280px; margin: 0 auto; padding: 24px 16px 48px; width: 100%; }
+        .hero-box {
+            background: linear-gradient(135deg, #020617 0%, #0f172a 60%, #172554 100%);
+            color: #ffffff;
+            border-radius: 16px;
+            padding: 22px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        .hero-box h1 { margin: 0 0 6px 0; font-size: 24px; font-weight: 900; }
+        .hero-box h1 span { color: #22d3ee; }
+        .hero-box p { margin: 0; font-size: 13px; color: #cbd5e1; }
+        .role-pill {
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(251, 191, 36, 0.18);
+            border: 1px solid rgba(251, 191, 36, 0.45);
+            color: #fcd34d;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+        .kpi-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 15px;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+        }
+        .kpi-label { font-size: 11px; font-weight: 800; text-transform: uppercase; color: #64748b; }
+        .kpi-val { font-size: 20px; font-weight: 900; color: #0f172a; margin-top: 6px; }
+        .kpi-sub { font-size: 11px; color: #475569; margin-top: 4px; }
+
+        .notif-bar {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 14px 18px;
+            margin-bottom: 20px;
+            font-size: 12px;
+        }
+
+        .tabs-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+        .tab-btn {
+            padding: 10px 15px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #0f172a;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .tab-btn.active {
+            background: #020617;
+            color: #22d3ee;
+            border-color: #020617;
+        }
+
+        .panel {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+            margin-bottom: 20px;
+        }
+        .panel h2 { margin: 0 0 12px 0; font-size: 17px; font-weight: 800; }
+
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-bottom: 14px;
+        }
+        .filter-bar input, .filter-bar select {
+            width: auto;
+            min-width: 180px;
+            flex: 1;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        input, select {
+            padding: 9px 11px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            font-size: 12px;
+            background: #ffffff;
+            color: #0f172a;
+            width: 100%;
+        }
+        .btn-primary {
+            padding: 9px 14px;
+            border-radius: 8px;
+            border: none;
+            background: #fbbf24;
+            color: #020617;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .btn-primary:hover { background: #fcd34d; }
+        .btn-dark {
+            padding: 6px 10px;
+            border-radius: 8px;
+            border: none;
+            background: #0f172a;
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-right: 4px;
+        }
+        .btn-dark:hover { background: #1e293b; }
+        .btn-print {
+            padding: 7px 12px;
+            border-radius: 8px;
+            border: 1px solid #0f172a;
+            background: #ffffff;
+            color: #0f172a;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .btn-print:hover { background: #f1f5f9; }
+        .btn-csv {
+            padding: 7px 12px;
+            border-radius: 8px;
+            border: 1px solid #15803d;
+            background: #dcfce7;
+            color: #14532d;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .btn-csv:hover { background: #bbf7d0; }
+
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: 12px; text-align: left; }
+        thead { background: #f8fafc; color: #475569; text-transform: uppercase; }
+        th, td { padding: 10px 12px; border-bottom: 1px solid #f1f5f9; }
+        .badge-ok { background: #dcfce7; color: #166534; padding: 3px 8px; border-radius: 999px; font-weight: 700; font-size: 11px; }
+        .badge-wait { background: #fef3c7; color: #92400e; padding: 3px 8px; border-radius: 999px; font-weight: 700; font-size: 11px; }
+
+        .printable-sheet {
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 16px;
+            background: #ffffff;
+            margin-top: 12px;
+        }
+
+        @media print {
+            header.top-bar, .hero-box, #kpiGrid, .notif-bar, .tabs-bar, .no-print, footer { display: none !important; }
+            body { background: #ffffff; }
+            .wrap { padding: 0; }
+            .panel { border: none; box-shadow: none; padding: 0; }
+        }
+
+        .hidden { display: none !important; }
+        footer { background: #020617; color: #94a3b8; font-size: 12px; padding: 24px 16px; text-align: center; margin-top: auto; }
+    </style>
+</head>
+<body>
+    <header class="top-bar">
+        <div class="top-inner">
+            <a href="index.html" class="brand">
+                <img src="image/logo Lindor.Jpg.png" onerror="this.style.display='none'" alt="Logo">
+                <div>
+                    <div style="font-weight:800; font-size:15px;">LINDOR <span style="color:#22d3ee;">INTELLECT</span> INFO TECH</div>
+                    <div style="font-size:10px; color:#fbbf24; font-weight:700; text-transform:uppercase;">Dashboard &amp; Centre Opérationnel • Delmas 75</div>
+                </div>
+            </a>
+            <div class="nav-links">
+                <a href="index.html">Accueil</a>
+                <a href="inscription.html">Inscription</a>
+                <button type="button" onclick="logoutUser()">Déconnexion</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <section class="hero-box">
+            <div>
+                <h1>Dashboard &amp; Gestion <span>LINDOR INTELLECT</span></h1>
+                <p id="sessionBannerText">Chargement de la session...</p>
+            </div>
+            <div id="roleBadge" class="role-pill">RÔLE</div>
+        </section>
+
+        <!-- COMPTEURS EN TEMPS RÉEL -->
+        <section id="kpiGrid" class="kpi-grid"></section>
+
+        <!-- NOTIFICATIONS RAPIDES -->
+        <section class="notif-bar">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+                <div><strong>Notifications &amp; Dernières Actions :</strong> <span id="latestActionText">Chargement...</span></div>
+                <button type="button" class="btn-print" onclick="renderAll()">Actualiser</button>
+            </div>
+        </section>
+
+        <!-- ONGLETS PAR ESPACE -->
+        <div class="tabs-bar">
+            <button type="button" class="tab-btn active" data-tab="direction" onclick="switchTab('direction')">Direction &amp; Admin</button>
+            <button type="button" class="tab-btn" data-tab="finance" onclick="switchTab('finance')">Finance (MonCash / NatCash)</button>
+            <button type="button" class="tab-btn" data-tab="professeur" onclick="switchTab('professeur')">Espace Professeur</button>
+            <button type="button" class="tab-btn" data-tab="etudiant" onclick="switchTab('etudiant')">Espace Étudiant</button>
+        </div>
+
+        <!-- 1. DIRECTION & ADMINISTRATION -->
+        <section id="tab-direction" class="panel">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+                <h2 style="margin:0;">Direction &amp; Administration — Étudiants, Bourses &amp; Sessions</h2>
+                <button type="button" class="btn-csv no-print" onclick="exportStudentsCSV()"><i class="fa-solid fa-file-csv"></i> Exporter Étudiants (CSV)</button>
+            </div>
+
+            <form onsubmit="handleAddStudent(event)" class="form-grid no-print">
+                <input type="text" id="stuNom" placeholder="Nom complet de l'étudiant *" required>
+                <input type="text" id="stuTel" placeholder="Téléphone (ex: 37 00 00 00)">
+                <select id="stuProg">
+                    <option value="Informatique Bureautique (9 Mois)">Informatique Bureautique (9 Mois)</option>
+                    <option value="Programmation Web & Digital Innovation">Programmation Web &amp; Digital Innovation</option>
+                    <option value="Sérigraphie, DTF & Panneaux PVC">Sérigraphie, DTF &amp; Panneaux PVC</option>
+                    <option value="Cosmétologie Moderne, Couture & Déco">Cosmétologie Moderne, Couture &amp; Déco</option>
+                </select>
+                <select id="stuSession"></select>
+                <select id="stuBourse">
+                    <option value="Aucune">Sans bourse (100%)</option>
+                    <option value="Demi-bourse">Demi-bourse (50%)</option>
+                    <option value="Bourse complète">Bourse complète (0 HTG)</option>
+                </select>
+                <button type="submit" class="btn-primary">+ Ajouter Étudiant</button>
+            </form>
+
+            <!-- RECHERCHE & FILTRES ÉTUDIANTS -->
+            <div class="filter-bar no-print">
+                <input type="text" id="searchStudentInput" placeholder="Rechercher par nom, matricule ou programme..." oninput="renderAdminSection()">
+                <select id="filterStudentStatus" onchange="renderAdminSection()">
+                    <option value="ALL">Tous les statuts</option>
+                    <option value="Actif">Actif</option>
+                    <option value="En attente">En attente</option>
+                </select>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Matricule</th>
+                            <th>Étudiant</th>
+                            <th>Programme / Session / Salle</th>
+                            <th>Bourse</th>
+                            <th>Payé / Total</th>
+                            <th>Reste</th>
+                            <th>Statut</th>
+                            <th class="no-print">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminStudentsBody"></tbody>
+                </table>
+            </div>
+
+            <h2 style="margin-top:24px;">Gestion des Sessions</h2>
+            <form onsubmit="handleAddSession(event)" class="form-grid no-print">
+                <input type="text" id="sesLabel" placeholder="Nom session (ex: 15 Mars 2027) *" required>
+                <input type="date" id="sesDate" required>
+                <select id="sesStatut">
+                    <option value="Ouverte">Ouverte</option>
+                    <option value="Planifiée">Planifiée</option>
+                    <option value="Clôturée">Clôturée</option>
+                </select>
+                <button type="submit" class="btn-primary">+ Ajouter Session</button>
+            </form>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Code</th>
+                            <th>Session</th>
+                            <th>Date Début</th>
+                            <th>Statut</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sessionsBody"></tbody>
+                </table>
+            </div>
+
+            <h2 style="margin-top:24px;">Professeurs, Horaires &amp; Salles</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Matricule</th>
+                            <th>Professeur</th>
+                            <th>Spécialité</th>
+                            <th>Horaire</th>
+                            <th>Salle</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminTeachersBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 2. FINANCE -->
+        <section id="tab-finance" class="panel hidden">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+                <h2 style="margin:0;">Finance — Paiements MonCash / NatCash, Rapports &amp; Reçus</h2>
+                <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button type="button" class="btn-csv" onclick="exportPaymentsCSV()"><i class="fa-solid fa-file-csv"></i> Exporter Paiements (CSV)</button>
+                    <button type="button" class="btn-print" onclick="window.print()"><i class="fa-solid fa-print"></i> Imprimer Reçu / Rapport</button>
+                </div>
+            </div>
+
+            <form onsubmit="handleAddPayment(event)" class="form-grid no-print">
+                <select id="payStudentSelect"></select>
+                <select id="payMethod">
+                    <option value="MonCash">MonCash</option>
+                    <option value="NatCash">NatCash</option>
+                    <option value="Cash">Espèces (Cash)</option>
+                </select>
+                <input type="text" id="payRef" placeholder="Réf. Transaction (ex: MC-12345)">
+                <input type="number" id="payAmount" placeholder="Montant HTG *" min="100" required>
+                <input type="text" id="payMotif" placeholder="Motif (ex: Scolarité)">
+                <button type="submit" class="btn-primary">Enregistrer Paiement</button>
+            </form>
+
+            <!-- FILTRES RECHERCHE & DATE PAIEMENTS -->
+            <div class="filter-bar no-print">
+                <input type="text" id="searchPaymentInput" placeholder="Rechercher étudiant, ID ou référence..." oninput="renderFinanceSection()">
+                <input type="date" id="filterPaymentDate" onchange="renderFinanceSection()" title="Filtrer par date">
+                <select id="filterPaymentMethod" onchange="renderFinanceSection()">
+                    <option value="ALL">Toutes méthodes</option>
+                    <option value="MonCash">MonCash</option>
+                    <option value="NatCash">NatCash</option>
+                    <option value="Cash">Cash</option>
+                </select>
+                <button type="button" class="btn-print" onclick="resetPaymentFilters()">Réinitialiser</button>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Date</th>
+                            <th>Étudiant</th>
+                            <th>Méthode</th>
+                            <th>Référence</th>
+                            <th>Montant</th>
+                            <th>Statut</th>
+                            <th class="no-print">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="financePaymentsBody"></tbody>
+                </table>
+            </div>
+
+            <h3 style="margin-top:22px; font-size:15px; font-weight:800;">Rapport des Recettes par Programme</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Programme</th>
+                            <th>Paiements Validés</th>
+                            <th>En Vérification</th>
+                        </tr>
+                    </thead>
+                    <tbody id="financeReportBody"></tbody>
+                </table>
+            </div>
+
+            <div id="receiptPreviewBox" class="printable-sheet"></div>
+        </section>
+
+        <!-- 3. ESPACE PROFESSEUR -->
+        <section id="tab-professeur" class="panel hidden">
+            <h2>Espace Professeur — Notes, Présences, Devoirs &amp; Supports</h2>
+            <form onsubmit="handleAddGrade(event)" class="form-grid no-print">
+                <select id="gradeStudentSelect"></select>
+                <input type="text" id="gradeModule" placeholder="Module / Cours *" required>
+                <input type="number" id="gradeScore" placeholder="Note /100 *" min="0" max="100" required>
+                <input type="number" id="gradePresence" placeholder="Présence %" min="0" max="100" value="95">
+                <button type="submit" class="btn-primary">Enregistrer Note</button>
+            </form>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Matricule</th>
+                            <th>Étudiant</th>
+                            <th>Programme</th>
+                            <th>Présence</th>
+                            <th>Moyenne</th>
+                            <th>Modules &amp; Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody id="profStudentsBody"></tbody>
+                </table>
+            </div>
+
+            <h3 style="margin-top:22px; font-size:15px; font-weight:800;">Publier un Devoir ou Support de Cours</h3>
+            <form onsubmit="handleAddMaterial(event)" class="form-grid no-print">
+                <input type="text" id="matTitre" placeholder="Titre du devoir / cours *" required>
+                <select id="matProg">
+                    <option value="Informatique Bureautique (9 Mois)">Informatique Bureautique (9 Mois)</option>
+                    <option value="Programmation Web & Digital Innovation">Programmation Web &amp; Digital Innovation</option>
+                    <option value="Sérigraphie, DTF & Panneaux PVC">Sérigraphie, DTF &amp; Panneaux PVC</option>
+                </select>
+                <select id="matType">
+                    <option value="Cours & Devoir">Cours &amp; Devoir</option>
+                    <option value="Support de Cours">Support de Cours</option>
+                </select>
+                <input type="text" id="matLien" placeholder="Salle / Lien / Consigne">
+                <button type="submit" class="btn-primary">+ Publier</button>
+            </form>
+            <div id="materialsListBox"></div>
+        </section>
+
+        <!-- 4. ESPACE ÉTUDIANT -->
+        <section id="tab-etudiant" class="panel hidden">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+                <h2 style="margin:0;">Espace Étudiant — Bulletin, Horaires, Scolarité &amp; Annonces</h2>
+                <button type="button" class="btn-print no-print" onclick="window.print()"><i class="fa-solid fa-print"></i> Imprimer Bulletin / Attestation</button>
+            </div>
+
+            <div style="margin-bottom:14px; max-width:360px;" class="no-print">
+                <select id="studentViewSelect" onchange="renderStudentSpace()"></select>
+            </div>
+
+            <div id="studentCardBox" class="printable-sheet" style="background:#f8fafc; margin-bottom:16px;"></div>
+
+            <div class="table-wrap" style="margin-bottom:18px;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Module</th>
+                            <th>Crédit</th>
+                            <th>Note / 100</th>
+                            <th>Appréciation</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentGradesBody"></tbody>
+                </table>
+            </div>
+
+            <h3 style="margin:0 0 8px 0; font-size:15px; font-weight:800;">Annonces &amp; Devoirs</h3>
+            <div id="announcementsBox"></div>
+        </section>
+    </main>
+
+    <footer>
+        &copy; 2026 LINDOR INTELLECT INFO TECH | DIGITAL INNOVATION — PDG : Ing. Lindor Guy Behrmann &bull; Tél : 48 58 25 23 &bull; Delmas 75, Village Hall, Rue Buteau, Faustin 1er
+    </footer>
+
+    <script>
+        function getCurrentUserSafe() {
+            try {
+                if (typeof getActiveUser === 'function') return getActiveUser();
+            } catch (_) {}
+            return null;
+        }
+
+        function switchTab(tabName) {
+            ['direction', 'finance', 'professeur', 'etudiant'].forEach(function (t) {
+                const sec = document.getElementById('tab-' + t);
+                if (sec) sec.classList.toggle('hidden', t !== tabName);
+            });
+            document.querySelectorAll('.tab-btn').forEach(function (btn) {
+                btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName);
+            });
+        }
+
+        function downloadCSVFile(filename, rows) {
+            const csvContent = '\uFEFF' + rows.map(function (r) {
+                return r.map(function (cell) {
+                    const txt = String(cell == null ? '' : cell).replace(/"/g, '""');
+                    return '"' + txt + '"';
+                }).join(';');
+            }).join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function exportStudentsCSV() {
+            const students = window.getStudentsData();
+            const rows = [['Matricule', 'Nom', 'Téléphone', 'Programme', 'Session', 'Bourse', 'Frais Total (HTG)', 'Montant Payé (HTG)', 'Reste (HTG)', 'Statut']];
+            students.forEach(function (s) {
+                const frais = Number(s.fraisTotal) || 0;
+                const paye = Number(s.montantPaye) || 0;
+                rows.push([s.matricule, s.nom, s.telephone, s.programme, s.session, s.bourse, frais, paye, Math.max(0, frais - paye), s.statut]);
+            });
+            downloadCSVFile('etudiants_lindor_intellect_' + new Date().toISOString().slice(0, 10) + '.csv', rows);
+        }
+
+        function exportPaymentsCSV() {
+            const payments = window.getPaymentsData();
+            const rows = [['ID', 'Date', 'Matricule', 'Étudiant', 'Programme', 'Méthode', 'Référence', 'Montant (HTG)', 'Statut']];
+            payments.forEach(function (p) {
+                rows.push([p.id, p.date, p.matricule, p.etudiant, p.programme || '', p.methode, p.reference, p.montant, p.statut]);
+            });
+            downloadCSVFile('paiements_lindor_intellect_' + new Date().toISOString().slice(0, 10) + '.csv', rows);
+        }
+
+        function renderKpis() {
+            const s = window.getDashboardSummary();
+            const grid = document.getElementById('kpiGrid');
+            if (!grid) return;
+
+            grid.innerHTML = [
+                { label: 'Étudiants Inscrits', val: s.studentsCount, sub: s.inscriptionsEnAttente + ' en attente de validation' },
+                { label: 'Corps Professoral', val: s.teachersCount, sub: 'Formateurs actifs Delmas 75' },
+                { label: 'Bourses Accordées', val: (s.boursesCompletes + s.demiBourses), sub: s.boursesCompletes + ' complètes • ' + s.demiBourses + ' demi-bourses' },
+                { label: 'Revenu Validé', val: s.encaisseValide.toLocaleString('fr-FR') + ' HTG', sub: s.paiementsEnAttenteCount + ' paiement(s) en vérification (' + s.enVerification.toLocaleString('fr-FR') + ' HTG)' },
+                { label: 'Solde Restant', val: s.totalSoldeRestant.toLocaleString('fr-FR') + ' HTG', sub: 'Sur ' + s.totalFrais.toLocaleString('fr-FR') + ' HTG facturés' }
+            ].map(function (c) {
+                return '<div class="kpi-card"><div class="kpi-label">' + c.label + '</div><div class="kpi-val">' + c.val + '</div><div class="kpi-sub">' + c.sub + '</div></div>';
+            }).join('');
+        }
+
+        function renderLatestAction() {
+            const el = document.getElementById('latestActionText');
+            if (!el) return;
+            try {
+                const logs = typeof getActivityLogs === 'function' ? getActivityLogs() : [];
+                if (Array.isArray(logs) && logs.length > 0) {
+                    const last = logs[0];
+                    el.textContent = (last.date || '') + ' — ' + (last.action || '') + ' : ' + (last.details || '');
+                    return;
+                }
+            } catch (_) {}
+            el.textContent = 'Système prêt • Lindor Intellect Info Tech (Delmas 75).';
+        }
+
+        function populateSessionSelect() {
+            const sel = document.getElementById('stuSession');
+            if (!sel) return;
+            const sessions = window.getSessionsData();
+            sel.innerHTML = sessions.map(function (s) {
+                return '<option value="' + s.label + '">' + s.label + '</option>';
+            }).join('');
+        }
+
+        function renderAdminSection() {
+            const students = window.getStudentsData();
+            const teachers = window.getTeachersData();
+            const sessions = window.getSessionsData();
+            const stuBody = document.getElementById('adminStudentsBody');
+            const teaBody = document.getElementById('adminTeachersBody');
+            const sesBody = document.getElementById('sessionsBody');
+
+            const q = (document.getElementById('searchStudentInput')?.value || '').trim().toLowerCase();
+            const statusFilter = document.getElementById('filterStudentStatus')?.value || 'ALL';
+
+            if (stuBody) {
+                const filtered = students.map(function (st, realIdx) { return { st: st, realIdx: realIdx }; }).filter(function (item) {
+                    const st = item.st;
+                    if (statusFilter !== 'ALL' && st.statut !== statusFilter) return false;
+                    if (!q) return true;
+                    return (
+                        String(st.nom || '').toLowerCase().includes(q) ||
+                        String(st.matricule || '').toLowerCase().includes(q) ||
+                        String(st.programme || '').toLowerCase().includes(q) ||
+                        String(st.session || '').toLowerCase().includes(q)
+                    );
+                });
+
+                stuBody.innerHTML = filtered.length === 0
+                    ? '<tr><td colspan="8" style="text-align:center; color:#64748b; padding:16px;">Aucun étudiant ne correspond à votre recherche.</td></tr>'
+                    : filtered.map(function (item) {
+                        const st = item.st;
+                        const idx = item.realIdx;
+                        const frais = Number(st.fraisTotal) || 0;
+                        const paye = Number(st.montantPaye) || 0;
+                        const reste = Math.max(0, frais - paye);
+                        const badgeClass = st.statut === 'Actif' ? 'badge-ok' : 'badge-wait';
+                        return (
+                            '<tr>' +
+                                '<td style="font-weight:700;">' + st.matricule + '</td>' +
+                                '<td>' + st.nom + '<div style="font-size:11px; color:#64748b;">' + (st.telephone || '') + '</div></td>' +
+                                '<td>' + st.programme + '<div style="font-size:11px; color:#64748b;">' + st.session + ' • ' + (st.salle || 'Salle A') + '</div></td>' +
+                                '<td>' + st.bourse + '</td>' +
+                                '<td>' + paye.toLocaleString('fr-FR') + ' / ' + frais.toLocaleString('fr-FR') + ' HTG</td>' +
+                                '<td style="font-weight:700;">' + reste.toLocaleString('fr-FR') + ' HTG</td>' +
+                                '<td><span class="' + badgeClass + '">' + st.statut + '</span></td>' +
+                                '<td class="no-print"><button type="button" class="btn-dark" onclick="toggleStudentStatus(' + idx + ')">Valider / Basculer</button></td>' +
+                            '</tr>'
+                        );
+                    }).join('');
+            }
+
+            if (sesBody) {
+                sesBody.innerHTML = sessions.map(function (s) {
+                    return '<tr><td style="font-weight:700;">' + s.code + '</td><td>' + s.label + '</td><td>' + s.dateDebut + '</td><td><span class="badge-ok">' + s.statut + '</span></td></tr>';
+                }).join('');
+            }
+
+            if (teaBody) {
+                teaBody.innerHTML = teachers.map(function (t) {
+                    return (
+                        '<tr>' +
+                            '<td style="font-weight:700;">' + t.matricule + '</td>' +
+                            '<td>' + t.nom + ' <span style="color:#64748b; font-size:11px;">(' + t.roleTitre + ')</span></td>' +
+                            '<td>' + t.specialite + '</td>' +
+                            '<td>' + t.horaire + '</td>' +
+                            '<td>' + t.salle + '</td>' +
+                        '</tr>'
+                    );
+                }).join('');
+            }
+        }
+
+        function handleAddSession(e) {
+            e.preventDefault();
+            const label = document.getElementById('sesLabel').value.trim();
+            const dateDebut = document.getElementById('sesDate').value;
+            const statut = document.getElementById('sesStatut').value;
+            if (!label || !dateDebut) return;
+            const list = window.getSessionsData();
+            list.push({
+                code: 'SES-' + (list.length + 10),
+                label: label,
+                dateDebut: dateDebut,
+                statut: statut
+            });
+            window.saveSessionsData(list);
+            if (typeof logActivity === 'function') logActivity('NOUVELLE_SESSION', label + ' (' + statut + ')');
+            e.target.reset();
+            renderAll();
+        }
+
+        function toggleStudentStatus(idx) {
+            const list = window.getStudentsData();
+            if (!list[idx]) return;
+            list[idx].statut = list[idx].statut === 'Actif' ? 'En attente' : 'Actif';
+            window.saveStudentsData(list);
+            if (typeof logActivity === 'function') {
+                logActivity('STATUT_ETUDIANT', 'Statut ' + list[idx].matricule + ' -> ' + list[idx].statut);
+            }
+            renderAll();
+        }
+
+        function handleAddStudent(e) {
+            e.preventDefault();
+            const nom = document.getElementById('stuNom').value.trim();
+            const tel = document.getElementById('stuTel').value.trim();
+            const prog = document.getElementById('stuProg').value;
+            const sess = document.getElementById('stuSession').value;
+            const bourse = document.getElementById('stuBourse').value;
+            if (!nom) return;
+
+            window.registerStudentWithPayment({
+                nom: nom,
+                telephone: tel,
+                programme: prog,
+                session: sess,
+                bourse: bourse,
+                methode: 'Cash',
+                montantPaye: 0
+            });
+            e.target.reset();
+            renderAll();
+        }
+
+        function populateStudentSelects() {
+            const students = window.getStudentsData();
+            const optionsHtml = students.map(function (s) {
+                return '<option value="' + s.matricule + '">' + s.matricule + ' — ' + s.nom + '</option>';
+            }).join('');
+
+            ['payStudentSelect', 'gradeStudentSelect', 'studentViewSelect'].forEach(function (id) {
+                const el = document.getElementById(id);
+                if (!el) return;
+                const prev = el.value;
+                el.innerHTML = optionsHtml;
+                if (prev && Array.from(el.options).some(function (o) { return o.value === prev; })) {
+                    el.value = prev;
+                }
+            });
+        }
+
+        function showReceiptPreview(payment) {
+            const box = document.getElementById('receiptPreviewBox');
+            if (!box || !payment) return;
+            box.innerHTML =
+                '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">' +
+                    '<div>' +
+                        '<div style="font-size:14px; font-weight:900;">REÇU OFFICIEL — LINDOR INTELLECT INFO TECH | DIGITAL INNOVATION</div>' +
+                        '<div style="font-size:11px; color:#475569;">Delmas 75, Village Hall, Rue Buteau, Faustin 1er • Tél : 48 58 25 23 • PDG : Ing. Lindor Guy Behrmann</div>' +
+                    '</div>' +
+                    '<div style="font-size:12px; font-weight:800;">' + payment.id + '</div>' +
+                '</div>' +
+                '<hr style="border:none; border-top:1px solid #e2e8f0; margin:10px 0;">' +
+                '<div style="font-size:12px; line-height:1.6;">' +
+                    '<strong>Étudiant :</strong> ' + payment.etudiant + ' (' + payment.matricule + ')<br>' +
+                    '<strong>Date :</strong> ' + payment.date + ' • <strong>Méthode :</strong> ' + payment.methode + ' • <strong>Réf :</strong> ' + payment.reference + '<br>' +
+                    '<strong>Motif :</strong> ' + payment.motif + ' • <strong>Statut :</strong> ' + payment.statut + '<br>' +
+                    '<strong>Montant :</strong> <span style="font-size:14px; font-weight:900;">' + Number(payment.montant).toLocaleString('fr-FR') + ' HTG</span>' +
+                '</div>';
+        }
+
+        function resetPaymentFilters() {
+            const qEl = document.getElementById('searchPaymentInput');
+            const dEl = document.getElementById('filterPaymentDate');
+            const mEl = document.getElementById('filterPaymentMethod');
+            if (qEl) qEl.value = '';
+            if (dEl) dEl.value = '';
+            if (mEl) mEl.value = 'ALL';
+            renderFinanceSection();
+        }
+
+        function renderFinanceSection() {
+            const payments = window.getPaymentsData();
+            const body = document.getElementById('financePaymentsBody');
+            const repBody = document.getElementById('financeReportBody');
+
+            const q = (document.getElementById('searchPaymentInput')?.value || '').trim().toLowerCase();
+            const dateFilter = document.getElementById('filterPaymentDate')?.value || '';
+            const methodFilter = document.getElementById('filterPaymentMethod')?.value || 'ALL';
+
+            if (body) {
+                const filtered = payments.map(function (p, realIdx) { return { p: p, realIdx: realIdx }; }).filter(function (item) {
+                    const p = item.p;
+                    if (dateFilter && !String(p.date || '').startsWith(dateFilter)) return false;
+                    if (methodFilter !== 'ALL' && p.methode !== methodFilter) return false;
+                    if (!q) return true;
+                    return (
+                        String(p.etudiant || '').toLowerCase().includes(q) ||
+                        String(p.matricule || '').toLowerCase().includes(q) ||
+                        String(p.id || '').toLowerCase().includes(q) ||
+                        String(p.reference || '').toLowerCase().includes(q)
+                    );
+                });
+
+                body.innerHTML = filtered.length === 0
+                    ? '<tr><td colspan="8" style="text-align:center; color:#64748b; padding:16px;">Aucun paiement trouvé pour ce filtre.</td></tr>'
+                    : filtered.map(function (item) {
+                        const p = item.p;
+                        const idx = item.realIdx;
+                        const cls = p.statut === 'Validé' ? 'badge-ok' : 'badge-wait';
+                        return (
+                            '<tr>' +
+                                '<td style="font-weight:700;">' + p.id + '</td>' +
+                                '<td style="white-space:nowrap;">' + p.date + '</td>' +
+                                '<td>' + p.etudiant + ' <span style="color:#64748b; font-size:11px;">(' + p.matricule + ')</span></td>' +
+                                '<td>' + p.methode + '</td>' +
+                                '<td>' + p.reference + '</td>' +
+                                '<td style="font-weight:800;">' + Number(p.montant).toLocaleString('fr-FR') + ' HTG</td>' +
+                                '<td><span class="' + cls + '">' + p.statut + '</span></td>' +
+                                '<td class="no-print">' +
+                                    (p.statut !== 'Validé' ? '<button type="button" class="btn-dark" onclick="validatePayment(' + idx + ')">Approuver</button>' : '') +
+                                    '<button type="button" class="btn-print" onclick="selectReceipt(' + idx + ')">Reçu</button>' +
+                                '</td>' +
+                            '</tr>'
+                        );
+                    }).join('');
+            }
+
+            if (payments.length > 0 && document.getElementById('receiptPreviewBox').innerHTML === '') {
+                showReceiptPreview(payments[0]);
+            }
+
+            if (repBody) {
+                const map = {};
+                payments.forEach(function (p) {
+                    const k = p.programme || 'Programme Général';
+                    if (!map[k]) map[k] = { ok: 0, wait: 0 };
+                    if (p.statut === 'Validé') map[k].ok += Number(p.montant) || 0;
+                    else map[k].wait += Number(p.montant) || 0;
+                });
+                repBody.innerHTML = Object.keys(map).map(function (prog) {
+                    return '<tr><td style="font-weight:700;">' + prog + '</td><td>' + map[prog].ok.toLocaleString('fr-FR') + ' HTG</td><td>' + map[prog].wait.toLocaleString('fr-FR') + ' HTG</td></tr>';
+                }).join('');
+            }
+        }
+
+        function selectReceipt(idx) {
+            const payments = window.getPaymentsData();
+            if (payments[idx]) showReceiptPreview(payments[idx]);
+        }
+
+        function validatePayment(idx) {
+            const payments = window.getPaymentsData();
+            const p = payments[idx];
+            if (!p || p.statut === 'Validé') return;
+            p.statut = 'Validé';
+            window.savePaymentsData(payments);
+
+            const students = window.getStudentsData();
+            const sIdx = students.findIndex(function (s) { return s.matricule === p.matricule; });
+            if (sIdx !== -1) {
+                students[sIdx].montantPaye = (Number(students[sIdx].montantPaye) || 0) + (Number(p.montant) || 0);
+                if (students[sIdx].montantPaye >= (Number(students[sIdx].fraisTotal) || 0)) {
+                    students[sIdx].statut = 'Actif';
+                }
+                window.saveStudentsData(students);
+            }
+            if (typeof logActivity === 'function') {
+                logActivity('APPROBATION_PAIEMENT', p.id + ' (' + p.montant + ' HTG • ' + p.methode + ') approuvé');
+            }
+            showReceiptPreview(p);
+            renderAll();
+        }
+
+        function handleAddPayment(e) {
+            e.preventDefault();
+            const mat = document.getElementById('payStudentSelect').value;
+            const students = window.getStudentsData();
+            const stu = students.find(function (s) { return s.matricule === mat; });
+            const amt = Number(document.getElementById('payAmount').value) || 0;
+            if (!stu || amt <= 0) return;
+
+            const created = window.recordPaymentAndSyncStudent({
+                matricule: stu.matricule,
+                etudiant: stu.nom,
+                programme: stu.programme,
+                methode: document.getElementById('payMethod').value,
+                reference: document.getElementById('payRef').value.trim(),
+                montant: amt,
+                motif: document.getElementById('payMotif').value.trim() || 'Paiement Scolarité',
+                statut: 'Validé'
+            });
+            showReceiptPreview(created);
+            e.target.reset();
+            renderAll();
+        }
+
+        function renderProfSection() {
+            const students = window.getStudentsData();
+            const body = document.getElementById('profStudentsBody');
+            const matBox = document.getElementById('materialsListBox');
+
+            if (body) {
+                body.innerHTML = students.map(function (s) {
+                    const avg = window.computeStudentAverage(s);
+                    const mods = (s.notes || []).map(function (n) {
+                        return n.module + ' : <strong>' + n.note + '/100</strong>';
+                    }).join(' • ');
+                    return (
+                        '<tr>' +
+                            '<td style="font-weight:700;">' + s.matricule + '</td>' +
+                            '<td>' + s.nom + '</td>' +
+                            '<td>' + s.programme + '</td>' +
+                            '<td>' + (s.presencePct || 0) + '%</td>' +
+                            '<td style="font-weight:800;">' + avg + ' / 100</td>' +
+                            '<td>' + (mods || 'Aucune note') + '</td>' +
+                        '</tr>'
+                    );
+                }).join('');
+            }
+
+            if (matBox) {
+                const mats = window.getMaterialsData();
+                matBox.innerHTML = mats.map(function (m) {
+                    return (
+                        '<div style="border:1px solid #e2e8f0; border-radius:10px; padding:10px 12px; margin-bottom:8px; background:#f8fafc; font-size:12px;">' +
+                            '<strong>' + m.titre + '</strong> — <span style="color:#475569;">' + m.programme + ' (' + m.type + ' • ' + m.lien + ')</span>' +
+                        '</div>'
+                    );
+                }).join('');
+            }
+        }
+
+        function handleAddGrade(e) {
+            e.preventDefault();
+            const mat = document.getElementById('gradeStudentSelect').value;
+            const mod = document.getElementById('gradeModule').value.trim();
+            const score = Number(document.getElementById('gradeScore').value);
+            const pres = Number(document.getElementById('gradePresence').value);
+            if (!mod || isNaN(score)) return;
+
+            const students = window.getStudentsData();
+            const idx = students.findIndex(function (s) { return s.matricule === mat; });
+            if (idx === -1) return;
+
+            students[idx].notes = students[idx].notes || [];
+            students[idx].notes.push({ module: mod, note: Math.max(0, Math.min(100, score)), credit: 3 });
+            if (!isNaN(pres)) students[idx].presencePct = Math.max(0, Math.min(100, pres));
+            window.saveStudentsData(students);
+
+            if (typeof logActivity === 'function') {
+                logActivity('SAISIE_NOTE', mod + ' (' + score + '/100) pour ' + students[idx].nom);
+            }
+            e.target.reset();
+            renderAll();
+        }
+
+        function handleAddMaterial(e) {
+            e.preventDefault();
+            const titre = document.getElementById('matTitre').value.trim();
+            const prog = document.getElementById('matProg').value;
+            const type = document.getElementById('matType').value;
+            const lien = document.getElementById('matLien').value.trim() || 'Salle de Classe';
+            if (!titre) return;
+
+            const mats = window.getMaterialsData();
+            mats.unshift({
+                id: 'MAT-' + Math.floor(100 + Math.random() * 900),
+                date: new Date().toISOString().slice(0, 10),
+                programme: prog,
+                professeur: 'Professeur / Direction',
+                titre: titre,
+                type: type,
+                lien: lien
+            });
+            window.saveMaterialsData(mats);
+            if (typeof logActivity === 'function') logActivity('SUPPORT_COURS', titre + ' (' + prog + ')');
+            e.target.reset();
+            renderAll();
+        }
+
+        function renderStudentSpace() {
+            const mat = document.getElementById('studentViewSelect').value;
+            const students = window.getStudentsData();
+            const stu = students.find(function (s) { return s.matricule === mat; }) || students[0];
+            const cardBox = document.getElementById('studentCardBox');
+            const gradesBody = document.getElementById('studentGradesBody');
+            const annBox = document.getElementById('announcementsBox');
+
+            if (stu && cardBox) {
+                const avg = window.computeStudentAverage(stu);
+                const frais = Number(stu.fraisTotal) || 0;
+                const paye = Number(stu.montantPaye) || 0;
+                const reste = Math.max(0, frais - paye);
+
+                cardBox.innerHTML =
+                    '<div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px;">' +
+                        '<div>' +
+                            '<div style="font-size:16px; font-weight:900;">BULLETIN &amp; DOSSIER — ' + stu.nom + ' (' + stu.matricule + ')</div>' +
+                            '<div style="font-size:12px; color:#475569; margin-top:4px;">' + stu.programme + ' • Session : ' + stu.session + ' • Salle : ' + (stu.salle || 'Salle A') + ' • Horaire : ' + (stu.horaire || 'À définir') + '</div>' +
+                            '<div style="font-size:12px; color:#475569; margin-top:2px;">Bourse : <strong>' + stu.bourse + '</strong> • Statut : <strong>' + stu.statut + '</strong></div>' +
+                        '</div>' +
+                        '<div style="text-align:right; font-size:12px;">' +
+                            '<div>Moyenne générale : <strong>' + avg + '/100</strong> • Présence : <strong>' + (stu.presencePct || 0) + '%</strong></div>' +
+                            '<div style="margin-top:4px;">Payé : <strong>' + paye.toLocaleString('fr-FR') + ' HTG</strong> • Reste : <strong>' + reste.toLocaleString('fr-FR') + ' HTG</strong></div>' +
+                        '</div>' +
+                    '</div>';
+
+                if (gradesBody) {
+                    gradesBody.innerHTML = (stu.notes || []).map(function (n) {
+                        const appr = n.note >= 90 ? 'Excellent' : (n.note >= 75 ? 'Bien' : 'À renforcer');
+                        return '<tr><td>' + n.module + '</td><td>' + (n.credit || 3) + '</td><td style="font-weight:800;">' + n.note + ' / 100</td><td>' + appr + '</td></tr>';
+                    }).join('');
+                }
+            }
+
+            if (annBox) {
+                const anns = window.getAnnouncementsData();
+                const mats = window.getMaterialsData();
+                annBox.innerHTML =
+                    anns.map(function (a) {
+                        return (
+                            '<div style="border:1px solid #e2e8f0; border-radius:10px; padding:12px; margin-bottom:8px; background:#ffffff;">' +
+                                '<div style="font-size:13px; font-weight:800;">' + a.titre + ' <span style="font-size:11px; color:#64748b; font-weight:600;">(' + a.date + ')</span></div>' +
+                                '<div style="font-size:12px; color:#475569; margin-top:4px;">' + a.message + '</div>' +
+                            '</div>'
+                        );
+                    }).join('') +
+                    mats.map(function (m) {
+                        return (
+                            '<div style="border:1px solid #e2e8f0; border-radius:10px; padding:10px 12px; margin-bottom:8px; background:#f8fafc; font-size:12px;">' +
+                                '<strong>' + m.type + ' :</strong> ' + m.titre + ' (' + m.programme + ' • ' + m.lien + ')' +
+                            '</div>'
+                        );
+                    }).join('');
+            }
+        }
+
+        function renderSessionInfo() {
+            const u = getCurrentUserSafe();
+            const banner = document.getElementById('sessionBannerText');
+            const badge = document.getElementById('roleBadge');
+            if (u && (u.nom || u.matricule)) {
+                if (banner) banner.textContent = 'Connecté : ' + (u.nom || '') + ' (' + (u.matricule || '') + ') • Lindor Intellect Info Tech, Delmas 75';
+                if (badge) badge.textContent = 'RÔLE : ' + (u.role || 'UTILISATEUR');
+            } else {
+                if (banner) banner.textContent = 'Mode consultation locale • Connectez-vous via Connexion pour les opérations protégées';
+                if (badge) badge.textContent = 'SESSION PUBLIQUE';
+            }
+        }
+
+        function renderAll() {
+            renderSessionInfo();
+            populateSessionSelect();
+            renderKpis();
+            renderLatestAction();
+            populateStudentSelects();
+            renderAdminSection();
+            renderFinanceSection();
+            renderProfSection();
+            renderStudentSpace();
+        }
+
+        document.addEventListener('DOMContentLoaded', renderAll);
+    </script>
+</body>
+</html>

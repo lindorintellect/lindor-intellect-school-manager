@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription en Ligne | Lindor Intellect Info Tech</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="auth_guard.js"></script>
+    <script src="liit_portal_data.js"></script>
+    <style>
+        * { box-sizing: border-box; }
+        html, body {
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            background: #f8fafc;
+            color: #0f172a;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        header.top-bar {
+            background: #020617;
+            color: #ffffff;
+            border-bottom: 1px solid #1e293b;
+        }
+        .top-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 12px 16px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #ffffff; }
+        .brand img { width: 42px; height: 42px; border-radius: 10px; object-fit: cover; border: 1px solid #334155; background: #06b6d4; }
+        .nav-links a {
+            padding: 7px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #e2e8f0;
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            text-decoration: none;
+            margin-left: 6px;
+        }
+        .nav-links a:hover { color: #22d3ee; }
+
+        .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 16px 48px; width: 100%; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 22px; }
+        .card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 22px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+        }
+        .card h1, .card h2 { margin: 0 0 8px 0; font-weight: 900; }
+        .card h1 { font-size: 22px; }
+        .card h2 { font-size: 17px; }
+        .sub { font-size: 12px; color: #64748b; margin-bottom: 16px; }
+        .field { margin-bottom: 12px; }
+        label { display: block; font-size: 12px; font-weight: 800; color: #334155; margin-bottom: 5px; }
+        input, select {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            font-size: 13px;
+            background: #ffffff;
+            color: #0f172a;
+        }
+        .summary-box {
+            background: #0f172a;
+            color: #ffffff;
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 12px;
+            font-size: 12px;
+        }
+        .summary-row { display: flex; justify-content: space-between; margin-bottom: 6px; }
+        .btn-submit {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 10px;
+            border: none;
+            background: #fbbf24;
+            color: #020617;
+            font-size: 13px;
+            font-weight: 900;
+            cursor: pointer;
+            margin-top: 14px;
+        }
+        .btn-submit:hover { background: #fcd34d; }
+        .alert-ok {
+            background: #dcfce7;
+            border: 1px solid #86efac;
+            color: #14532d;
+            border-radius: 12px;
+            padding: 14px;
+            font-size: 12px;
+            margin-top: 14px;
+        }
+        .hidden { display: none !important; }
+        footer { background: #020617; color: #94a3b8; font-size: 12px; padding: 24px 16px; text-align: center; margin-top: auto; }
+    </style>
+</head>
+<body>
+    <header class="top-bar">
+        <div class="top-inner">
+            <a href="index.html" class="brand">
+                <img src="image/logo Lindor.Jpg.png" onerror="this.style.display='none'" alt="Logo">
+                <div>
+                    <div style="font-weight:800; font-size:15px;">LINDOR <span style="color:#22d3ee;">INTELLECT</span> INFO TECH</div>
+                    <div style="font-size:10px; color:#fbbf24; font-weight:700; text-transform:uppercase;">Inscription • Delmas 75</div>
+                </div>
+            </a>
+            <div class="nav-links">
+                <a href="index.html">Accueil</a>
+                <a href="dashboard_operations.html">Dashboard</a>
+                <a href="connexion.html">Connexion</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <div class="grid-2">
+            <div class="card">
+                <h1>Inscription en Ligne</h1>
+                <p class="sub">Lindor Intellect Info Tech | Digital Innovation — Delmas 75, Village Hall, Rue Buteau, Faustin 1er • Tél : 48 58 25 23</p>
+
+                <form id="inscriptionForm" onsubmit="submitInscription(event)">
+                    <div class="field">
+                        <label>Nom complet de l'étudiant *</label>
+                        <input type="text" id="insNom" required placeholder="Ex: Jean Michel Pierre">
+                    </div>
+
+                    <div class="field">
+                        <label>Téléphone / WhatsApp *</label>
+                        <input type="text" id="insTel" required placeholder="Ex: 48 58 25 23">
+                    </div>
+
+                    <div class="field">
+                        <label>Programme / Formation *</label>
+                        <select id="insProg" onchange="updateFeePreview()">
+                            <option value="Informatique Bureautique (9 Mois)">Informatique Bureautique (9 Mois) — 15,000 HTG</option>
+                            <option value="Programmation Web & Digital Innovation">Programmation Web &amp; Digital Innovation — 18,000 HTG</option>
+                            <option value="Sérigraphie, DTF & Panneaux PVC">Sérigraphie, DTF &amp; Panneaux PVC — 12,000 HTG</option>
+                            <option value="Cosmétologie Moderne, Couture & Déco">Cosmétologie Moderne, Couture &amp; Déco — 14,000 HTG</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Session *</label>
+                        <select id="insSession"></select>
+                    </div>
+
+                    <div class="field">
+                        <label>Option de Bourse</label>
+                        <select id="insBourse" onchange="updateFeePreview()">
+                            <option value="Aucune">Sans bourse (100% des frais)</option>
+                            <option value="Demi-bourse">Demi-bourse (50% de réduction)</option>
+                            <option value="Bourse complète">Bourse complète (0 HTG)</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Méthode de Paiement</label>
+                        <select id="insMethode">
+                            <option value="MonCash">MonCash</option>
+                            <option value="NatCash">NatCash</option>
+                            <option value="Cash">Espèces au bureau (Delmas 75)</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Montant versé maintenant (HTG)</label>
+                        <input type="number" id="insMontant" min="0" value="5000" oninput="updateFeePreview()">
+                    </div>
+
+                    <div class="field">
+                        <label>Code / Référence Transaction (MonCash / NatCash)</label>
+                        <input type="text" id="insRef" placeholder="Ex: MC-774812 ou NC-339104">
+                    </div>
+
+                    <div class="summary-box">
+                        <div class="summary-row"><span>Frais applicables :</span><strong id="prevFrais">15,000 HTG</strong></div>
+                        <div class="summary-row"><span>Versement initial :</span><strong id="prevPaye" style="color:#34d399;">5,000 HTG</strong></div>
+                        <div class="summary-row" style="margin-bottom:0;"><span>Solde estimé après validation :</span><strong id="prevReste" style="color:#fcd34d;">10,000 HTG</strong></div>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Confirmer l'Inscription &amp; Envoyer au Dashboard</button>
+                </form>
+
+                <div id="confirmationBox" class="hidden alert-ok"></div>
+            </div>
+
+            <div class="card">
+                <h2>Informations Pratiques &amp; Bourses</h2>
+                <p class="sub">Synchronisation automatique avec le Dashboard, la Finance et l'Espace Étudiant.</p>
+                <ul style="padding-left:18px; font-size:13px; color:#334155; line-height:1.7;">
+                    <li><strong>10 Bourses complètes</strong> et <strong>20 Demi-bourses</strong> disponibles selon les places.</li>
+                    <li><strong>Sessions :</strong> 12 Déc. 2026 &amp; 12 Janv. 2027.</li>
+                    <li><strong>Paiements :</strong> MonCash, NatCash ou au secrétariat à Delmas 75 (Village Hall, Rue Buteau, Faustin 1er).</li>
+                    <li>Chaque inscription crée un <strong>Matricule</strong> et envoie le versement dans la file de vérification financière du Dashboard.</li>
+                </ul>
+                <div style="margin-top:18px;">
+                    <a href="dashboard_operations.html" style="display:inline-block; padding:10px 16px; border-radius:8px; background:#020617; color:#22d3ee; font-size:12px; font-weight:800; text-decoration:none;">
+                        Ouvrir le Dashboard &rarr;
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        &copy; 2026 LINDOR INTELLECT INFO TECH | DIGITAL INNOVATION — PDG : Ing. Lindor Guy Behrmann &bull; Tél : 48 58 25 23 &bull; Delmas 75, Village Hall, Rue Buteau, Faustin 1er
+    </footer>
+
+    <script>
+        function populateSessions() {
+            const sel = document.getElementById('insSession');
+            if (!sel) return;
+            const sessions = typeof window.getSessionsData === 'function' ? window.getSessionsData() : [];
+            if (sessions.length > 0) {
+                sel.innerHTML = sessions.map(function (s) {
+                    return '<option value="' + s.label + '">' + s.label + ' (' + s.statut + ')</option>';
+                }).join('');
+            } else {
+                sel.innerHTML = '<option value="12 Déc. 2026">12 Déc. 2026</option><option value="12 Janv. 2027">12 Janv. 2027</option>';
+            }
+        }
+
+        function updateFeePreview() {
+            const prog = document.getElementById('insProg').value;
+            const bourse = document.getElementById('insBourse').value;
+            const paye = Math.max(0, Number(document.getElementById('insMontant').value) || 0);
+            const frais = window.computeFeeWithScholarship(prog, bourse);
+            const reste = Math.max(0, frais - paye);
+
+            document.getElementById('prevFrais').textContent = frais.toLocaleString('fr-FR') + ' HTG';
+            document.getElementById('prevPaye').textContent = paye.toLocaleString('fr-FR') + ' HTG';
+            document.getElementById('prevReste').textContent = reste.toLocaleString('fr-FR') + ' HTG';
+        }
+
+        function submitInscription(e) {
+            e.preventDefault();
+            const nom = document.getElementById('insNom').value.trim();
+            const tel = document.getElementById('insTel').value.trim();
+            const prog = document.getElementById('insProg').value;
+            const sess = document.getElementById('insSession').value;
+            const bourse = document.getElementById('insBourse').value;
+            const methode = document.getElementById('insMethode').value;
+            const montantPaye = Number(document.getElementById('insMontant').value) || 0;
+            const ref = document.getElementById('insRef').value.trim();
+
+            if (!nom) return;
+
+            const result = window.registerStudentWithPayment({
+                nom: nom,
+                telephone: tel,
+                programme: prog,
+                session: sess,
+                bourse: bourse,
+                methode: methode,
+                montantPaye: montantPaye,
+                reference: ref
+            });
+
+            const box = document.getElementById('confirmationBox');
+            box.classList.remove('hidden');
+            box.innerHTML =
+                '<strong>Inscription enregistrée !</strong><br>' +
+                'Matricule : <strong>' + result.student.matricule + '</strong> — ' + result.student.nom + '<br>' +
+                'Programme : ' + result.student.programme + ' (' + result.student.session + ')<br>' +
+                (result.payment
+                    ? 'Paiement ' + result.payment.methode + ' (' + result.payment.id + ') : <strong>' + Number(result.payment.montant).toLocaleString('fr-FR') + ' HTG</strong> (' + result.payment.statut + ')<br>'
+                    : '') +
+                '<a href="dashboard_operations.html" style="font-weight:800; color:#0f172a; display:inline-block; margin-top:6px;">Voir dans le Dashboard &rarr;</a>';
+
+            e.target.reset();
+            document.getElementById('insMontant').value = '5000';
+            updateFeePreview();
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            populateSessions();
+            updateFeePreview();
+        });
+    </script>
+</body>
+</html>

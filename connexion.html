@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion | Lindor Intellect Info Tech | Digital Innovation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="auth_guard.js"></script>
+</head>
+<body class="bg-slate-950 min-h-screen flex flex-col justify-between text-slate-900">
+
+    <!-- Barre Supérieure -->
+    <header class="bg-slate-950 text-white border-b border-slate-800">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between gap-4">
+            <a href="index.html" class="flex items-center gap-3">
+                <img src="image/logo Lindor.Jpg.png"
+                     onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='image/logo.png';}else{this.style.display='none';document.getElementById('headerLogoFallback').classList.remove('hidden');}"
+                     alt="Logo Lindor Intellect Info Tech"
+                     class="w-11 h-11 rounded-xl object-cover bg-cyan-500 border border-slate-700">
+                <div id="headerLogoFallback" class="hidden w-11 h-11 rounded-xl bg-cyan-500 text-slate-950 font-black flex items-center justify-center text-sm">
+                    LIIT
+                </div>
+                <div>
+                    <div class="font-extrabold text-sm sm:text-base leading-none">LINDOR <span class="text-cyan-400">INTELLECT</span> INFO TECH</div>
+                    <div class="text-[10px] font-bold text-amber-400 uppercase tracking-wider mt-0.5">Digital Innovation • Delmas 75</div>
+                </div>
+            </a>
+
+            <a href="index.html" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition">
+                &larr; Retour à l'Accueil
+            </a>
+        </div>
+    </header>
+
+    <!-- Fenêtre Centrale de Connexion -->
+    <main class="px-4 py-10 flex items-center justify-center flex-grow">
+        <div class="bg-white rounded-2xl max-w-md w-full p-7 shadow-2xl border border-slate-200 space-y-6">
+
+            <!-- Logo Lindor Intellect Info Tech dans la fenêtre de connexion -->
+            <div class="flex flex-col items-center text-center space-y-2 border-b border-slate-100 pb-5">
+                <div class="w-20 h-20 rounded-2xl bg-slate-900 border-2 border-amber-400 p-1.5 flex items-center justify-center overflow-hidden shadow-md">
+                    <img id="loginBoxLogo"
+                         src="image/logo Lindor.Jpg.png"
+                         onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='image/logo.png';}else{this.style.display='none';document.getElementById('boxLogoFallback').classList.remove('hidden');}"
+                         alt="Logo Lindor Intellect Info Tech"
+                         class="w-full h-full object-contain rounded-xl">
+                    <div id="boxLogoFallback" class="hidden text-center leading-tight">
+                        <div class="text-xs font-black text-amber-400">LINDOR</div>
+                        <div class="text-[10px] font-extrabold text-cyan-400">INTELLECT</div>
+                    </div>
+                </div>
+                <div>
+                    <h1 class="text-xl font-black text-slate-900">Connexion au Portail</h1>
+                    <p class="text-xs text-slate-500 mt-0.5">Lindor Intellect Info Tech | Digital Innovation</p>
+                </div>
+            </div>
+
+            <!-- Message d'erreur -->
+            <div id="loginError" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-bold"></div>
+
+            <!-- Formulaire de Connexion -->
+            <form id="loginForm" onsubmit="handleLoginSubmit(event)" class="space-y-4">
+                <div>
+                    <label for="loginIdentifiant" class="block text-xs font-extrabold text-slate-700 mb-1">
+                        Matricule / Identifiant *
+                    </label>
+                    <input type="text" id="loginIdentifiant" required value="PDG-LINDOR"
+                           placeholder="Ex: PDG-LINDOR"
+                           class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold focus:outline-none focus:border-blue-600">
+                </div>
+
+                <div>
+                    <label for="loginPassword" class="block text-xs font-extrabold text-slate-700 mb-1">
+                        Mot de passe *
+                    </label>
+                    <input type="password" id="loginPassword" required value="Lindor@2026"
+                           placeholder="Entrez votre mot de passe"
+                           class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold focus:outline-none focus:border-blue-600">
+                </div>
+
+                <div>
+                    <label for="loginRole" class="block text-xs font-extrabold text-slate-700 mb-1">
+                        Rôle / Espace *
+                    </label>
+                    <select id="loginRole" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold bg-white focus:outline-none focus:border-blue-600">
+                        <option value="ADMIN_PDG" selected>ADMIN / PDG (Accès complet + Flyers/Vidéos)</option>
+                        <option value="ADMIN">ADMIN</option>
+                        <option value="RH">RH</option>
+                        <option value="FINANCE">FINANCE</option>
+                        <option value="SECRETAIRE">SECRÉTAIRE</option>
+                        <option value="PROFESSEUR">PROFESSEUR</option>
+                        <option value="ETUDIANT">ÉTUDIANT</option>
+                    </select>
+                </div>
+
+                <button type="submit" id="btnLoginSubmit"
+                        class="w-full py-3 px-4 rounded-xl bg-slate-950 hover:bg-slate-800 text-white font-extrabold text-xs tracking-wide transition shadow-lg flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-right-to-bracket text-amber-400"></i>
+                    <span>Se Connecter</span>
+                </button>
+            </form>
+
+            <!-- Rappel Identifiants Admin -->
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-[11px] text-slate-600 space-y-1">
+                <div class="font-extrabold text-slate-800">Compte Admin / PDG :</div>
+                <div>Identifiant : <strong class="text-slate-900">PDG-LINDOR</strong> • Mot de passe : <strong class="text-slate-900">Lindor@2026</strong></div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-slate-950 text-slate-400 text-xs py-5 px-4 text-center border-t border-slate-800">
+        &copy; 2026 LINDOR INTELLECT INFO TECH | DIGITAL INNOVATION — PDG : Ing. Lindor Guy Behrmann &bull; Delmas 75, Haïti
+    </footer>
+
+    <script>
+        const LOCAL_ADMIN_ACCOUNTS = [
+            {
+                matricule: 'PDG-LINDOR',
+                password: 'Lindor@2026',
+                nom_complet: 'Ing. Lindor Guy Behrmann (PDG)',
+                role: 'ADMIN_PDG'
+            },
+            {
+                matricule: 'ADMIN',
+                password: 'Lindor@2026',
+                nom_complet: 'Administrateur Système',
+                role: 'ADMIN'
+            }
+        ];
+
+        function getNextTargetPage(role) {
+            const params = new URLSearchParams(window.location.search);
+            const nextParam = params.get('next');
+            if (nextParam && !nextParam.includes('connexion.html')) {
+                return nextParam;
+            }
+            if (role === 'ETUDIANT') return 'etudiant.html';
+            if (role === 'PROFESSEUR') return 'professeur.html';
+            return 'admin.html';
+        }
+
+        function completeLoginSession(userObj) {
+            localStorage.setItem(LIIT_USER_KEY, JSON.stringify(userObj));
+            if (typeof logActivity === 'function') {
+                logActivity('CONNEXION', 'Connexion réussie (' + userObj.role + ')', userObj);
+            }
+            window.location.href = getNextTargetPage(userObj.role);
+        }
+
+        async function handleLoginSubmit(e) {
+            e.preventDefault();
+            const errBox = document.getElementById('loginError');
+            const btn = document.getElementById('btnLoginSubmit');
+            errBox.classList.add('hidden');
+            btn.disabled = true;
+
+            const identifiant = document.getElementById('loginIdentifiant').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            const selectedRole = document.getElementById('loginRole').value;
+
+            try {
+                // Vérification prioritaire des comptes Admin locaux configurés
+                const matchedLocal = LOCAL_ADMIN_ACCOUNTS.find(function (acc) {
+                    const idMatch = acc.matricule.toUpperCase() === identifiant.toUpperCase();
+                    const passMatch = acc.password === password;
+                    const roleMatch = acc.role === selectedRole ||
+                        (['ADMIN_PDG', 'ADMIN', 'PDG'].includes(acc.role) && ['ADMIN_PDG', 'ADMIN', 'PDG'].includes(selectedRole));
+                    return idMatch && passMatch && roleMatch;
+                });
+
+                if (matchedLocal) {
+                    completeLoginSession({
+                        matricule: matchedLocal.matricule,
+                        nom_complet: matchedLocal.nom_complet,
+                        role: selectedRole
+                    });
+                    return;
+                }
+
+                // Sinon tentative via le backend PHP (login.php)
+                const res = await fetch('login.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        matricule: identifiant,
+                        password: password,
+                        role: selectedRole
+                    })
+                });
+
+                const text = await res.text();
+                let data;
+                try {
+                    data = JSON.parse(text);
+                } catch (_) {
+                    throw new Error('Identifiants invalides ou serveur non joignable.');
+                }
+
+                if (!res.ok || !data.success || !data.user) {
+                    throw new Error(data.message || 'Identifiants incorrects.');
+                }
+
+                completeLoginSession(data.user);
+            } catch (err) {
+                if (typeof logActivity === 'function') {
+                    logActivity('ECHEC_CONNEXION', 'Tentative échouée pour ' + identifiant + ' (' + selectedRole + ')');
+                }
+                errBox.textContent = err.message || 'Erreur de connexion.';
+                errBox.classList.remove('hidden');
+            } finally {
+                btn.disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>

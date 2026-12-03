@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accueil | Lindor Intellect Info Tech | Digital Innovation</title>
+
+    <!-- SEO Meta Tags - Lindor Intellect Info Tech -->
+    <meta name="description" content="Lindor Intellect Info Tech | Digital Innovation (Delmas 75, Port-au-Prince) : fòmasyon pwofesyonèl an Informatique Bureautique, Programmation Web, Sérigraphie DTF, Couture, Décoration Événementielle ak Cosmétologie Moderne." />
+    <meta name="keywords" content="Lindor Intellect Info Tech, Digital Innovation, Delmas 75, fòmasyon pwofesyonèl Ayiti, informatique bureautique, programmation web, sérigraphie DTF, cosmétologie moderne, couture, décoration événementielle" />
+    <meta name="author" content="Lindor Intellect Info Tech" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://TON-LIEN-SITE-LA.netlify.app/" />
+
+    <!-- Open Graph (Facebook, WhatsApp, LinkedIn) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Lindor Intellect Info Tech | Digital Innovation" />
+    <meta property="og:description" content="Dekouvri pwogram fòmasyon pratik nou yo nan Delmas 75 : teknoloji, enfòmatik, design ak atizana modèn." />
+    <meta property="og:url" content="https://TON-LIEN-SITE-LA.netlify.app/" />
+    <meta property="og:site_name" content="Lindor Intellect Info Tech" />
+
+    <!-- Structured Data Schema.org (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "EducationalOrganization",
+      "name": "Lindor Intellect Info Tech | Digital Innovation",
+      "alternateName": "Lindor Intellect Info Tech",
+      "url": "https://TON-LIEN-SITE-LA.netlify.app/",
+      "description": "Enstitisyon fòmasyon pwofesyonèl ak teknik nan Delmas 75, Port-au-Prince : Informatique Bureautique, Programmation Web, Sérigraphie DTF, Couture Simple, Décoration Événementielle ak Cosmétologie Moderne.",
+      "founder": {
+        "@type": "Person",
+        "name": "Lindor Guy Behrmann",
+        "jobTitle": "Fondateur, Directeur et PDG"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Village Hall, Rue Buteau, Faustin 1er, Delmas 75",
+        "addressLocality": "Port-au-Prince",
+        "addressRegion": "Ouest",
+        "addressCountry": "HT"
+      },
+      "areaServed": {
+        "@type": "City",
+        "name": "Port-au-Prince"
+      },
+      "knowsAbout": [
+        "Informatique Bureautique",
+        "Programmation Web",
+        "Infographie",
+        "Sérigraphie DTF",
+        "Couture Simple",
+        "Décoration Événementielle",
+        "Cosmétologie Moderne"
+      ]
+    }
+    </script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="auth_guard.js"></script>
+    <style>
+        * { box-sizing: border-box; }
+        html, body {
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            background: #f8fafc;
+            color: #0f172a;
+            overflow-x: hidden;
+            max-width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header.main-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: #020617;
+            color: #ffffff;
+            border-bottom: 1px solid #1e293b;
+            width: 100%;
+            box-shadow: 0 4px 12px rgba(2, 6, 23, 0.25);
+        }
+        .header-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 10px 14px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .brand-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #ffffff;
+            min-width: 0;
+        }
+        header img {
+            max-width: 40px !important;
+            max-height: 40px !important;
+            width: 40px !important;
+            height: 40px !important;
+            object-fit: cover;
+            border-radius: 10px;
+            flex-shrink: 0;
+            border: 1px solid #334155;
+            background: #06b6d4;
+        }
+        .brand-title { font-weight: 800; font-size: 15px; line-height: 1.15; letter-spacing: -0.02em; }
+        .brand-title span { color: #22d3ee; }
+        .brand-sub { font-size: 10px; font-weight: 700; color: #fbbf24; letter-spacing: 0.06em; text-transform: uppercase; margin-top: 2px; }
+
+        .desktop-nav {
+            display: flex !important;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 4px;
+            width: 100%;
+            order: 3;
+            padding-top: 4px;
+            border-top: 1px solid rgba(30, 41, 59, 0.7);
+        }
+        @media (min-width: 960px) {
+            .desktop-nav {
+                width: auto;
+                order: 2;
+                padding-top: 0;
+                border-top: none;
+                gap: 6px;
+            }
+        }
+        .desktop-nav a, .desktop-nav button {
+            display: inline-flex;
+            align-items: center;
+            padding: 5px 8px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #e2e8f0;
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(51, 65, 85, 0.45);
+            cursor: pointer;
+            text-decoration: none;
+            font-family: inherit;
+            white-space: nowrap;
+            transition: background 0.15s, color 0.15s;
+        }
+        .desktop-nav a:hover, .desktop-nav button:hover { background: #1e293b; color: #22d3ee; }
+        .desktop-nav a.active-link { color: #22d3ee; background: #0f172a; }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            order: 2;
+        }
+        @media (min-width: 960px) {
+            .header-actions { order: 3; gap: 8px; }
+        }
+        select#langSwitch {
+            background: #1e293b;
+            border: 1px solid #334155;
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 700;
+            border-radius: 8px;
+            padding: 6px 8px;
+            cursor: pointer;
+        }
+        .btn-login-nav {
+            background: #fbbf24;
+            color: #020617 !important;
+            font-weight: 800;
+            font-size: 11px;
+            padding: 7px 11px;
+            border-radius: 8px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+        }
+        .btn-login-nav:hover { background: #fcd34d; }
+        .btn-logout-nav {
+            background: #dc2626;
+            color: #ffffff !important;
+            font-weight: 800;
+            font-size: 11px;
+            padding: 7px 11px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+        }
+        .btn-logout-nav:hover { background: #b91c1c; }
+
+        #sessionStatusBar {
+            background: #0f172a;
+            color: #e2e8f0;
+            font-size: 11px;
+            padding: 8px 14px;
+            border-bottom: 1px solid #1e293b;
+        }
+        .container-wrap { max-width: 1280px; margin: 0 auto; width: 100%; }
+        .session-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+
+        .hero-section {
+            background: linear-gradient(135deg, #020617 0%, #0f172a 55%, #172554 100%);
+            color: #ffffff;
+            padding: 32px 14px;
+            border-bottom: 1px solid #1e293b;
+        }
+        @media (min-width: 640px) {
+            .hero-section { padding: 48px 16px; }
+        }
+        .hero-inner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+        .hero-left { max-width: 760px; width: 100%; }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 10px;
+            border-radius: 999px;
+            background: rgba(245, 158, 11, 0.2);
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            color: #fcd34d;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+        .hero-title {
+            font-size: 26px;
+            font-weight: 900;
+            line-height: 1.18;
+            letter-spacing: -0.02em;
+            margin: 0 0 12px 0;
+            color: #ffffff;
+        }
+        @media (min-width: 640px) {
+            .hero-title { font-size: 36px; margin-bottom: 14px; }
+        }
+        .hero-title span { color: #22d3ee; }
+        .hero-desc {
+            color: #cbd5e1;
+            font-size: 14px;
+            line-height: 1.55;
+            margin: 0 0 18px 0;
+        }
+        @media (min-width: 640px) {
+            .hero-desc { font-size: 15px; line-height: 1.6; margin-bottom: 20px; }
+        }
+        .hero-desc strong { color: #ffffff; }
+        .hero-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+        .btn-hero-amber {
+            padding: 11px 16px;
+            border-radius: 12px;
+            background: #fbbf24;
+            color: #020617;
+            font-weight: 800;
+            font-size: 12px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+            flex: 1 1 auto;
+            justify-content: center;
+        }
+        @media (min-width: 640px) {
+            .btn-hero-amber { flex: 0 1 auto; padding: 12px 20px; font-size: 13px; }
+        }
+        .btn-hero-amber:hover { background: #fcd34d; }
+        .btn-hero-cyan {
+            padding: 11px 16px;
+            border-radius: 12px;
+            background: #22d3ee;
+            color: #020617;
+            font-weight: 800;
+            font-size: 12px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+            flex: 1 1 auto;
+            justify-content: center;
+        }
+        @media (min-width: 640px) {
+            .btn-hero-cyan { flex: 0 1 auto; padding: 12px 20px; font-size: 13px; }
+        }
+        .btn-hero-cyan:hover { background: #67e8f9; }
+
+        .hero-card {
+            background: rgba(15, 23, 42, 0.92);
+            border: 1px solid #334155;
+            border-radius: 16px;
+            padding: 18px;
+            width: 100%;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+        }
+        @media (min-width: 768px) {
+            .hero-card { width: auto; min-width: 270px; padding: 20px; }
+        }
+        .hero-card-label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #22d3ee; margin-bottom: 10px; }
+        .hero-card-phone { font-size: 14px; font-weight: 800; color: #ffffff; margin-bottom: 8px; }
+        .hero-card-item { font-size: 12px; color: #cbd5e1; margin-bottom: 6px; }
+
+        .page-section { padding: 32px 14px; }
+        @media (min-width: 640px) {
+            .page-section { padding: 44px 16px; }
+        }
+        .page-section-bordered { border-top: 1px solid #e2e8f0; }
+        .section-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 12px;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+        .section-kicker-blue { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #1d4ed8; display: block; }
+        .section-kicker-amber { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #d97706; display: block; }
+        .section-heading { font-size: 21px; font-weight: 900; color: #0f172a; margin: 4px 0 0 0; }
+        @media (min-width: 640px) {
+            .section-heading { font-size: 26px; }
+        }
+        .section-note {
+            font-size: 12px;
+            color: #475569;
+            background: #ffffff;
+            padding: 8px 12px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            width: 100%;
+        }
+        @media (min-width: 768px) {
+            .section-note { width: auto; padding: 8px 14px; }
+        }
+
+        #fiveFlyersGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+        #threeVideosGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+        .media-card {
+            background: #ffffff;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-width: 0;
+        }
+        .flyer-frame {
+            width: 100%;
+            height: 210px;
+            background: #0f172a;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid #e2e8f0;
+            cursor: zoom-in;
+        }
+        .flyer-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .video-frame {
+            width: 100%;
+            height: 210px;
+            background: #020617;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .video-frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .slot-badge-amber {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            z-index: 10;
+            padding: 4px 10px;
+            border-radius: 6px;
+            background: rgba(2, 6, 23, 0.85);
+            color: #fbbf24;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+        }
+        .slot-badge-cyan {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            z-index: 10;
+            padding: 4px 10px;
+            border-radius: 6px;
+            background: rgba(2, 6, 23, 0.85);
+            color: #22d3ee;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+        }
+        .card-body { padding: 14px; }
+        .card-cat { font-size: 11px; font-weight: 800; color: #1d4ed8; text-transform: uppercase; margin-bottom: 4px; }
+        .card-title { font-weight: 800; font-size: 14px; color: #0f172a; margin: 0 0 6px 0; }
+        .card-desc { font-size: 12px; color: #475569; line-height: 1.5; margin: 0; }
+        .card-path { font-size: 11px; font-family: monospace; color: #94a3b8; margin-top: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+        .card-footer-box {
+            padding: 12px;
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+        }
+        .card-btn-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .btn-pick-flyer {
+            flex: 1 1 140px;
+            padding: 9px 10px;
+            border-radius: 10px;
+            background: #fbbf24;
+            color: #020617;
+            font-size: 11px;
+            font-weight: 800;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .btn-pick-flyer:hover { background: #fcd34d; }
+        .btn-pick-video {
+            flex: 1 1 135px;
+            padding: 9px 10px;
+            border-radius: 10px;
+            background: #0f172a;
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 800;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .btn-pick-video:hover { background: #1e293b; }
+        .btn-edit-small {
+            padding: 9px 10px;
+            border-radius: 10px;
+            background: #e2e8f0;
+            color: #1e293b;
+            font-size: 12px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-edit-small:hover { background: #cbd5e1; }
+        .btn-path-small {
+            padding: 9px 10px;
+            border-radius: 10px;
+            background: #fef3c7;
+            color: #0f172a;
+            font-size: 11px;
+            font-weight: 800;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-path-small:hover { background: #fde68a; }
+        .card-meta-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 11px;
+            padding: 8px 4px 0 4px;
+        }
+        .card-meta-row a { font-weight: 800; color: #1d4ed8; text-decoration: none; }
+        .card-meta-row a:hover { text-decoration: underline; }
+        .card-meta-row span { color: #94a3b8; font-weight: 600; }
+
+        .log-card {
+            background: #ffffff;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            padding: 18px;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+        }
+        @media (min-width: 640px) {
+            .log-card { padding: 24px; }
+        }
+        .log-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .log-head h2 { font-size: 17px; font-weight: 800; color: #0f172a; margin: 0; }
+        .log-head p { font-size: 12px; color: #64748b; margin: 4px 0 0 0; }
+        .btn-refresh {
+            font-size: 12px;
+            font-weight: 700;
+            padding: 8px 14px;
+            border-radius: 8px;
+            background: #f1f5f9;
+            color: #1e293b;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-refresh:hover { background: #e2e8f0; }
+        .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        table.log-table { width: 100%; min-width: 540px; border-collapse: collapse; text-align: left; font-size: 12px; }
+        table.log-table thead { background: #f8fafc; color: #475569; text-transform: uppercase; }
+        table.log-table th, table.log-table td { padding: 10px 12px; border-bottom: 1px solid #f1f5f9; }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            background: rgba(2, 6, 23, 0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+        }
+        .modal-box {
+            background: #ffffff;
+            border-radius: 16px;
+            max-width: 440px;
+            width: 100%;
+            padding: 20px;
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+        }
+
+        /* Lightbox Viewer (Flyer & Vidéo) with Fullscreen, Zoom, Pan & Reset */
+        .lightbox-panel {
+            background: #0f172a;
+            color: #ffffff;
+            border: 1px solid #334155;
+            border-radius: 16px;
+            max-width: 960px;
+            width: 100%;
+            max-height: 94vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+        }
+        .lightbox-panel:fullscreen {
+            max-width: 100%;
+            width: 100%;
+            height: 100%;
+            max-height: 100%;
+            border-radius: 0;
+            border: none;
+        }
+        .lightbox-top {
+            padding: 10px 12px;
+            background: #020617;
+            border-bottom: 1px solid #1e293b;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .lightbox-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .lb-btn {
+            padding: 6px 10px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            background: #1e293b;
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .lb-btn:hover { background: #334155; }
+        .lb-btn-fs {
+            padding: 6px 10px;
+            border-radius: 8px;
+            border: 1px solid #0891b2;
+            background: #0e7490;
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .lb-btn-fs:hover { background: #0891b2; }
+        .lb-btn-reset {
+            padding: 6px 10px;
+            border-radius: 8px;
+            border: none;
+            background: #fbbf24;
+            color: #020617;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .lb-btn-reset:hover { background: #fcd34d; }
+        .lightbox-stage {
+            flex: 1;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+            background: #020617;
+            user-select: none;
+            touch-action: none;
+            min-height: 280px;
+        }
+        .lightbox-stage img, .lightbox-stage video {
+            max-width: 100%;
+            max-height: 68vh;
+            object-fit: contain;
+            border-radius: 8px;
+            transition: transform 0.08s ease-out;
+            transform-origin: center center;
+            cursor: grab;
+            -webkit-user-drag: none;
+        }
+        .lightbox-panel:fullscreen .lightbox-stage img,
+        .lightbox-panel:fullscreen .lightbox-stage video {
+            max-height: 82vh;
+        }
+        .lightbox-stage img.dragging, .lightbox-stage video.dragging {
+            cursor: grabbing;
+            transition: none;
+        }
+
+        footer.main-footer {
+            background: #020617;
+            color: #94a3b8;
+            font-size: 11px;
+            padding: 24px 14px;
+            margin-top: auto;
+            text-align: center;
+            border-top: 1px solid #1e293b;
+            line-height: 1.6;
+        }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="header-inner">
+            <a href="index.html" class="brand-link">
+                <img src="image/logo Lindor.Jpg.png" onerror="this.style.display='none'" alt="Logo">
+                <div>
+                    <div class="brand-title">LINDOR <span>INTELLECT</span> INFO TECH</div>
+                    <div class="brand-sub">Digital Innovation • Delmas 75</div>
+                </div>
+            </a>
+
+            <nav class="desktop-nav">
+                <a href="index.html" class="active-link">Accueil</a>
+                <a href="#flyers-5-places">5 Flyers</a>
+                <a href="#videos-3-places">Vidéos Pub</a>
+                <a href="inscription.html">Inscription</a>
+                <button type="button" onclick="openProtectedSpace('etudiant.html')">Étudiant</button>
+                <button type="button" onclick="openProtectedSpace('professeur.html')">Professeur</button>
+                <button type="button" onclick="openProtectedSpace('admin.html')">Admin / RH / Finance</button>
+            </nav>
+
+            <div class="header-actions">
+                <select id="langSwitch" onchange="if(typeof setLanguage==='function')setLanguage(this.value)">
+                    <option value="fr">🇫🇷 Français</option>
+                    <option value="ht">🇭🇹 Kreyòl</option>
+                    <option value="en">🇺🇸 English</option>
+                </select>
+
+                <a href="connexion.html" id="navLoginBtn" class="btn-login-nav">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    <span>Connexion</span>
+                </a>
+
+                <button type="button" id="navLogoutBtn" onclick="logoutUser()" class="btn-logout-nav hidden">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Déconnexion</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div id="sessionStatusBar">
+        <div class="container-wrap session-inner">
+            <div id="currentSessionInfo" style="font-weight:600;"></div>
+            <div id="lastLogoutInfo" style="font-size:11px; color:#fcd34d;"></div>
+        </div>
+    </div>
+
+    <section class="hero-section">
+        <div class="container-wrap hero-inner">
+            <div class="hero-left">
+                <div class="hero-badge">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Delmas 75 • Village Hall, Rue Buteau, Faustin 1er</span>
+                </div>
+                <h1 class="hero-title">
+                    L'Excellence Numérique &amp; Professionnelle à <span>Delmas 75</span>
+                </h1>
+                <p class="hero-desc">
+                    <strong>Lindor Intellect Info Tech | Digital Innovation</strong> — Dirigé par le PDG <strong>Ing. Lindor Guy Behrmann</strong>. Consultez nos 5 flyers officiels, nos vidéos publicitaires en lecture automatique et inscrivez-vous en ligne (MonCash / NatCash).
+                </p>
+                <div class="hero-buttons">
+                    <a href="inscription.html" class="btn-hero-amber">
+                        <i class="fa-solid fa-user-plus"></i>
+                        <span>S'inscrire (MonCash / NatCash)</span>
+                    </a>
+                    <a href="connexion.html" class="btn-hero-cyan">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>Connexion Portail (Admin / Prof / Étudiant)</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-card">
+                <div class="hero-card-label">Contact &amp; Sessions</div>
+                <div class="hero-card-phone"><i class="fa-solid fa-phone" style="margin-right:8px; color:#fbbf24;"></i>48 58 25 23</div>
+                <div class="hero-card-item"><i class="fa-solid fa-award" style="margin-right:8px; color:#34d399;"></i>10 Bourses complètes &amp; 20 Demi-bourses</div>
+                <div class="hero-card-item"><i class="fa-solid fa-calendar-check" style="margin-right:8px; color:#fbbf24;"></i>Sessions 12 Déc. 2026 &amp; 12 Janv. 2027</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="flyers-5-places" class="container-wrap page-section">
+        <div class="section-head">
+            <div>
+                <span class="section-kicker-blue">5 Espaces Récepteurs de Photos / Flyers</span>
+                <h2 class="section-heading">5 Flyers Publicitaires (Chacun dans son Cadre)</h2>
+            </div>
+            <div class="section-note">
+                Touchez ou cliquez sur un flyer pour l'agrandir, zoomer, déplacer et réinitialiser.
+            </div>
+        </div>
+
+        <div id="fiveFlyersGrid"></div>
+    </section>
+
+    <section id="videos-3-places" class="container-wrap page-section page-section-bordered">
+        <div class="section-head">
+            <div>
+                <span class="section-kicker-amber">3 Espaces Récepteurs de Vidéos • Autoplay</span>
+                <h2 class="section-heading">Vidéos Publicitaires (Chacune dans son Cadre)</h2>
+            </div>
+            <div class="section-note">
+                Cliquez sur le bouton agrandir d'une vidéo pour la voir en grand, en plein écran, zoomer et déplacer.
+            </div>
+        </div>
+
+        <div id="threeVideosGrid"></div>
+    </section>
+
+    <section class="container-wrap page-section" style="padding-top:16px; padding-bottom:48px;">
+        <div class="log-card">
+            <div class="log-head">
+                <div>
+                    <h2><i class="fa-solid fa-clock-rotate-left" style="margin-right:8px; color:#1d4ed8;"></i>Journal des Connexions, Déconnexions &amp; Actions</h2>
+                    <p>Qui s'est connecté, qui s'est déconnecté, quel est son rôle et quelle action a été effectuée.</p>
+                </div>
+                <button type="button" onclick="renderHomePage()" class="btn-refresh">
+                    <i class="fa-solid fa-rotate" style="margin-right:4px;"></i>Actualiser
+                </button>
+            </div>
+
+            <div class="table-wrap">
+                <table class="log-table">
+                    <thead>
+                        <tr>
+                            <th>Date / Heure</th>
+                            <th>Utilisateur</th>
+                            <th>Rôle</th>
+                            <th>Action</th>
+                            <th>Détails</th>
+                        </tr>
+                    </thead>
+                    <tbody id="activityLogBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- LIGHTBOX UNIVERSEL (FLYER & VIDÉO) AVEC PLEIN ÉCRAN, ZOOM, DÉPLACEMENT SOURIS/DOIGT ET RÉINITIALISATION -->
+    <div id="mediaLightboxModal" class="hidden modal-backdrop" onclick="if(event.target===this)closeMediaLightbox()">
+        <div id="lightboxPanel" class="lightbox-panel">
+            <div class="lightbox-top">
+                <div>
+                    <div id="lightboxTitle" style="font-size:13px; font-weight:800; color:#ffffff;">Média</div>
+                    <div id="lightboxZoomLabel" style="font-size:11px; color:#22d3ee; font-weight:700;">Zoom : 100% • Glissez pour déplacer</div>
+                </div>
+                <div class="lightbox-controls">
+                    <button type="button" class="lb-btn" onclick="adjustLightboxZoom(-0.25)">- Zoom</button>
+                    <button type="button" class="lb-btn" onclick="adjustLightboxZoom(0.25)">+ Zoom</button>
+                    <button type="button" id="lbMuteBtn" class="lb-btn hidden" onclick="toggleLightboxMute()">Son ON/OFF</button>
+                    <button type="button" id="lbFullscreenBtn" class="lb-btn-fs hidden" onclick="toggleLightboxFullscreen()">Plein Écran</button>
+                    <button type="button" class="lb-btn-reset" onclick="resetLightboxZoom()">Réinitialiser</button>
+                    <button type="button" class="lb-btn" onclick="closeMediaLightbox()">&times; Fermer</button>
+                </div>
+            </div>
+            <div id="lightboxStage" class="lightbox-stage">
+                <img id="lightboxImg" src="" alt="Aperçu Flyer" class="hidden">
+                <video id="lightboxVideo" src="" controls autoplay loop playsinline class="hidden"></video>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL OPTIONNEL POUR MODIFIER LE TITRE / LA DESCRIPTION -->
+    <div id="textEditorModal" class="hidden modal-backdrop">
+        <div class="modal-box">
+            <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #f1f5f9; padding-bottom:12px; margin-bottom:14px;">
+                <h3 id="textModalTitle" style="font-size:16px; font-weight:800; color:#0f172a; margin:0;">Modifier les informations</h3>
+                <button type="button" onclick="closeTextModal()" style="background:none; border:none; color:#94a3b8; font-size:22px; cursor:pointer; line-height:1;">&times;</button>
+            </div>
+            <form onsubmit="saveTextMetadata(event)">
+                <input type="hidden" id="metaSlotType">
+                <input type="hidden" id="metaSlotIndex">
+                <div style="margin-bottom:12px;">
+                    <label style="display:block; font-size:12px; font-weight:800; color:#334155; margin-bottom:4px;">Titre *</label>
+                    <input type="text" id="metaTitre" required style="width:100%; padding:8px 12px; border-radius:8px; border:1px solid #cbd5e1; font-size:12px;">
+                </div>
+                <div style="margin-bottom:14px;">
+                    <label style="display:block; font-size:12px; font-weight:800; color:#334155; margin-bottom:4px;">Description</label>
+                    <textarea id="metaDesc" rows="2" style="width:100%; padding:8px 12px; border-radius:8px; border:1px solid #cbd5e1; font-size:12px;"></textarea>
+                </div>
+                <div style="display:flex; justify-content:flex-end; gap:8px; padding-top:12px; border-top:1px solid #f1f5f9;">
+                    <button type="button" onclick="closeTextModal()" style="padding:8px 16px; border-radius:8px; background:#f1f5f9; color:#334155; font-size:12px; font-weight:700; border:none; cursor:pointer;">Annuler</button>
+                    <button type="submit" style="padding:8px 16px; border-radius:8px; background:#0f172a; color:#ffffff; font-size:12px; font-weight:800; border:none; cursor:pointer;">Enregistrer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        &copy; 2026 LINDOR INTELLECT INFO TECH | DIGITAL INNOVATION — PDG : Ing. Lindor Guy Behrmann &bull; Tél : 48 58 25 23 &bull; Delmas 75, Faustin 1er, Rue Buteau, Village Hall
+    </footer>
+
+    <script>
+        const FALLBACK_FLYERS = [
+            { slot: 1, titre: 'Flyer #1 — Informatique (9 Mois) & Bureautique', categorie: 'Flyer #1 • Informatique', description: 'Windows, Word, Excel, Access, PowerPoint, Publisher & Internet.', image: 'image/flyer_1.png', actif: true },
+            { slot: 2, titre: 'Flyer #2 — Programmation Web & Digital Innovation', categorie: 'Flyer #2 • Web & Tech', description: 'HTML, CSS, JavaScript, PHP & MySQL à Delmas 75.', image: 'image/flyer_2.png', actif: true },
+            { slot: 3, titre: 'Flyer #3 — Sérigraphie, DTF & Panneaux PVC', categorie: 'Flyer #3 • Sérigraphie', description: 'Impression t-shirts, transfert DTF, cadres & panneaux publicitaires.', image: 'image/flyer_3.png', actif: true },
+            { slot: 4, titre: 'Flyer #4 — Cosmétologie Moderne, Couture & Déco', categorie: 'Flyer #4 • Métiers', description: 'Onglerie, Tresses modernes, Mekop, Couture & Décoration Événementielle.', image: 'image/flyer_4.png', actif: true },
+            { slot: 5, titre: 'Flyer #5 — Langues, Auto-École, Musique & Séminaires', categorie: 'Flyer #5 • Formations', description: 'Anglais, Espagnol, Auto-École, Musique & Séminaires spéciaux.', image: 'image/flyer_5.png', actif: true }
+        ];
+
+        const FALLBACK_VIDEOS = [
+            { slot: 1, titre: 'Vidéo Pub #1 — Présentation Lindor Intellect Info Tech', description: 'Découvrez nos programmes à Delmas 75, Rue Buteau, Village Hall.', video: 'video/pub1.mp4', actif: true },
+            { slot: 2, titre: 'Vidéo Pub #2 — Informatique, Web & Sérigraphie DTF', description: 'Pratique réelle en atelier et bourses d\'études disponibles.', video: 'video/pub2.mp4', actif: true },
+            { slot: 3, titre: 'Vidéo Pub #3 — Cosmétologie, Couture & Événements', description: 'Inscriptions ouvertes — Paiement MonCash & NatCash.', video: 'video/pub3.mp4', actif: true }
+        ];
+
+        let lightboxMode = 'image';
+        let currentLightboxZoom = 1;
+        let panX = 0;
+        let panY = 0;
+        let isDraggingLightbox = false;
+        let dragStartX = 0;
+        let dragStartY = 0;
+        let dragMoved = false;
+
+        function getActiveLightboxTarget() {
+            return lightboxMode === 'video'
+                ? document.getElementById('lightboxVideo')
+                : document.getElementById('lightboxImg');
+        }
+
+        function applyLightboxTransform() {
+            const target = getActiveLightboxTarget();
+            const label = document.getElementById('lightboxZoomLabel');
+            if (target) {
+                target.style.transform = 'translate(' + panX + 'px, ' + panY + 'px) scale(' + currentLightboxZoom + ')';
+            }
+            if (label) {
+                label.textContent = 'Zoom : ' + Math.round(currentLightboxZoom * 100) + '% • Glissez pour déplacer';
+            }
+        }
+
+        function updateFullscreenButtonLabel() {
+            const btn = document.getElementById('lbFullscreenBtn');
+            if (!btn) return;
+            const isFs = Boolean(document.fullscreenElement);
+            btn.textContent = isFs ? 'Quitter Plein Écran' : 'Plein Écran';
+        }
+
+        function toggleLightboxFullscreen() {
+            if (lightboxMode !== 'video') return;
+            const panel = document.getElementById('lightboxPanel');
+            const vid = document.getElementById('lightboxVideo');
+            try {
+                if (!document.fullscreenElement) {
+                    const target = panel || vid;
+                    if (target && target.requestFullscreen) {
+                        target.requestFullscreen().catch(function () {
+                            if (vid && vid.requestFullscreen) vid.requestFullscreen().catch(function () {});
+                        });
+                    } else if (vid && vid.requestFullscreen) {
+                        vid.requestFullscreen().catch(function () {});
+                    }
+                } else if (document.exitFullscreen) {
+                    document.exitFullscreen().catch(function () {});
+                }
+            } catch (_) {}
+        }
+
+        function openFlyerLightbox(index) {
+            const slots = safeGetFlyers();
+            const item = slots[index];
+            if (!item || !item.image) return;
+
+            lightboxMode = 'image';
+            currentLightboxZoom = 1;
+            panX = 0;
+            panY = 0;
+            isDraggingLightbox = false;
+
+            const modal = document.getElementById('mediaLightboxModal');
+            const img = document.getElementById('lightboxImg');
+            const vid = document.getElementById('lightboxVideo');
+            const muteBtn = document.getElementById('lbMuteBtn');
+            const fsBtn = document.getElementById('lbFullscreenBtn');
+            const title = document.getElementById('lightboxTitle');
+
+            if (vid) {
+                vid.pause();
+                vid.classList.add('hidden');
+                vid.classList.remove('dragging');
+            }
+            if (muteBtn) muteBtn.classList.add('hidden');
+            if (fsBtn) fsBtn.classList.add('hidden');
+            if (img) {
+                img.classList.remove('hidden');
+                img.classList.remove('dragging');
+                img.src = item.image;
+            }
+            if (title) title.textContent = item.titre || ('Flyer #' + (index + 1));
+
+            applyLightboxTransform();
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function openVideoLightbox(index) {
+            const slots = safeGetVideos();
+            const item = slots[index];
+            if (!item || !item.video) return;
+
+            lightboxMode = 'video';
+            currentLightboxZoom = 1;
+            panX = 0;
+            panY = 0;
+            isDraggingLightbox = false;
+
+            const modal = document.getElementById('mediaLightboxModal');
+            const img = document.getElementById('lightboxImg');
+            const vid = document.getElementById('lightboxVideo');
+            const muteBtn = document.getElementById('lbMuteBtn');
+            const fsBtn = document.getElementById('lbFullscreenBtn');
+            const title = document.getElementById('lightboxTitle');
+
+            if (img) {
+                img.classList.add('hidden');
+                img.classList.remove('dragging');
+            }
+            if (muteBtn) muteBtn.classList.remove('hidden');
+            if (fsBtn) {
+                fsBtn.classList.remove('hidden');
+                updateFullscreenButtonLabel();
+            }
+            if (vid) {
+                vid.classList.remove('hidden');
+                vid.classList.remove('dragging');
+                vid.muted = false;
+                vid.src = item.video;
+                vid.play().catch(function () {
+                    vid.muted = true;
+                    vid.play().catch(function () {});
+                });
+            }
+            if (title) title.textContent = item.titre || ('Vidéo #' + (index + 1));
+
+            applyLightboxTransform();
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function toggleLightboxMute() {
+            const vid = document.getElementById('lightboxVideo');
+            if (!vid) return;
+            vid.muted = !vid.muted;
+        }
+
+        function closeMediaLightbox() {
+            try {
+                if (document.fullscreenElement && document.exitFullscreen) {
+                    document.exitFullscreen().catch(function () {});
+                }
+            } catch (_) {}
+
+            currentLightboxZoom = 1;
+            panX = 0;
+            panY = 0;
+            isDraggingLightbox = false;
+
+            const img = document.getElementById('lightboxImg');
+            const vid = document.getElementById('lightboxVideo');
+            if (img) img.classList.remove('dragging');
+            if (vid) {
+                vid.pause();
+                vid.classList.remove('dragging');
+            }
+            applyLightboxTransform();
+
+            const modal = document.getElementById('mediaLightboxModal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function adjustLightboxZoom(delta) {
+            currentLightboxZoom = Math.min(3.5, Math.max(0.5, Number((currentLightboxZoom + delta).toFixed(2))));
+            if (currentLightboxZoom <= 1) {
+                panX = 0;
+                panY = 0;
+            }
+            applyLightboxTransform();
+        }
+
+        function resetLightboxZoom() {
+            currentLightboxZoom = 1;
+            panX = 0;
+            panY = 0;
+            applyLightboxTransform();
+        }
+
+        function bindTargetDrag(el) {
+            if (!el) return;
+
+            el.addEventListener('mousedown', function (e) {
+                if (e.button !== 0) return;
+                isDraggingLightbox = true;
+                dragMoved = false;
+                dragStartX = e.clientX - panX;
+                dragStartY = e.clientY - panY;
+                el.classList.add('dragging');
+            });
+
+            el.addEventListener('touchstart', function (e) {
+                if (!e.touches || e.touches.length !== 1) return;
+                const t = e.touches[0];
+                isDraggingLightbox = true;
+                dragMoved = false;
+                dragStartX = t.clientX - panX;
+                dragStartY = t.clientY - panY;
+            }, { passive: true });
+
+            el.addEventListener('touchmove', function (e) {
+                if (!isDraggingLightbox || !e.touches || e.touches.length !== 1) return;
+                const t = e.touches[0];
+                panX = t.clientX - dragStartX;
+                panY = t.clientY - dragStartY;
+                dragMoved = true;
+                applyLightboxTransform();
+            }, { passive: true });
+
+            el.addEventListener('touchend', function () {
+                isDraggingLightbox = false;
+            });
+
+            el.addEventListener('click', function () {
+                if (lightboxMode !== 'image') return;
+                if (dragMoved) {
+                    dragMoved = false;
+                    return;
+                }
+                if (currentLightboxZoom > 1) {
+                    resetLightboxZoom();
+                } else {
+                    currentLightboxZoom = 1.75;
+                    applyLightboxTransform();
+                }
+            });
+        }
+
+        function initLightboxPanAndZoom() {
+            const img = document.getElementById('lightboxImg');
+            const vid = document.getElementById('lightboxVideo');
+            const stage = document.getElementById('lightboxStage');
+
+            bindTargetDrag(img);
+            bindTargetDrag(vid);
+
+            document.addEventListener('fullscreenchange', updateFullscreenButtonLabel);
+
+            window.addEventListener('mousemove', function (e) {
+                if (!isDraggingLightbox) return;
+                const nextX = e.clientX - dragStartX;
+                const nextY = e.clientY - dragStartY;
+                if (Math.abs(nextX - panX) > 2 || Math.abs(nextY - panY) > 2) {
+                    dragMoved = true;
+                }
+                panX = nextX;
+                panY = nextY;
+                applyLightboxTransform();
+            });
+
+            window.addEventListener('mouseup', function () {
+                if (!isDraggingLightbox) return;
+                isDraggingLightbox = false;
+                const target = getActiveLightboxTarget();
+                if (target) target.classList.remove('dragging');
+            });
+
+            if (stage) {
+                stage.addEventListener('wheel', function (e) {
+                    e.preventDefault();
+                    const step = e.deltaY < 0 ? 0.2 : -0.2;
+                    adjustLightboxZoom(step);
+                }, { passive: false });
+            }
+        }
+
+        function safeGetFlyers() {
+            try {
+                if (typeof getFlyerSlots === 'function') {
+                    const arr = getFlyerSlots();
+                    if (Array.isArray(arr) && arr.length >= 5) return arr.slice(0, 5);
+                }
+            } catch (_) {}
+            return FALLBACK_FLYERS.slice();
+        }
+
+        function safeGetVideos() {
+            try {
+                if (typeof getVideoSlots === 'function') {
+                    const arr = getVideoSlots();
+                    if (Array.isArray(arr) && arr.length >= 3) return arr.slice(0, 3);
+                }
+            } catch (_) {}
+            return FALLBACK_VIDEOS.slice();
+        }
+
+        function safeSaveFlyers(arr) {
+            try {
+                localStorage.setItem('liit_flyers_slots_v1', JSON.stringify(arr));
+                return true;
+            } catch (err) {
+                return false;
+            }
+        }
+
+        function safeSaveVideos(arr) {
+            try {
+                localStorage.setItem('liit_videos_slots_v1', JSON.stringify(arr));
+                return true;
+            } catch (err) {
+                alert("Impossible d'enregistrer la configuration vidéo.");
+                return false;
+            }
+        }
+
+        function ensureAdminAccess() {
+            const user = typeof getActiveUser === 'function' ? getActiveUser() : null;
+            if (!user || !user.role) {
+                if (typeof logActivity === 'function') {
+                    logActivity('REDIRECTION_CONNEXION', 'Connexion Admin requise pour choisir ou changer un média');
+                }
+                window.location.href = 'connexion.html?next=' + encodeURIComponent('index.html');
+                return null;
+            }
+            const roleOk = typeof isAdminRole === 'function'
+                ? isAdminRole(user.role)
+                : ['ADMIN_PDG', 'ADMIN', 'PDG'].includes(String(user.role).toUpperCase());
+            if (!roleOk) {
+                if (typeof logActivity === 'function') {
+                    logActivity('ACCES_REFUSE_MEDIA', 'Rôle ' + user.role + ' non autorisé à modifier les médias', user);
+                }
+                alert('Seul l\'Administrateur peut choisir ou changer une photo/flyer ou une vidéo.');
+                return null;
+            }
+            return user;
+        }
+
+        function triggerFlyerPicker(index) {
+            if (!ensureAdminAccess()) return;
+            const input = document.getElementById('flyerFileInput-' + index);
+            if (input) {
+                input.value = '';
+                input.click();
+            }
+        }
+
+        function triggerVideoPicker(index) {
+            if (!ensureAdminAccess()) return;
+            const input = document.getElementById('videoFileInput-' + index);
+            if (input) {
+                input.value = '';
+                input.click();
+            }
+        }
+
+        function compressImageFile(file, maxWidth = 280, quality = 0.35) {
+            return new Promise(function (resolve, reject) {
+                const reader = new FileReader();
+                reader.onerror = function () { reject(new Error("Lecture de l'image impossible.")); };
+                reader.onload = function (ev) {
+                    const img = new Image();
+                    img.onerror = function () { reject(new Error("Format d'image non supporté.")); };
+                    img.onload = function () {
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > maxWidth) {
+                            h = Math.round((h * maxWidth) / w);
+                            w = maxWidth;
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, w, h);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function handleDirectFlyerFileChange(index, inputEl) {
+            const user = ensureAdminAccess();
+            if (!user || !inputEl || !inputEl.files || !inputEl.files[0]) return;
+
+            const file = inputEl.files[0];
+            try {
+                const slots = safeGetFlyers();
+                if (!slots[index]) return;
+
+                let compressedDataUrl = await compressImageFile(file, 280, 0.35);
+                slots[index].image = compressedDataUrl;
+                slots[index].actif = true;
+
+                if (!safeSaveFlyers(slots)) {
+                    compressedDataUrl = await compressImageFile(file, 200, 0.28);
+                    slots[index].image = compressedDataUrl;
+                    if (!safeSaveFlyers(slots)) {
+                        alert("localStorage plein même à 200px. Ouvrez Console et tapez localStorage.removeItem('liit_flyers_slots_v1'); location.reload();");
+                        return;
+                    }
+                }
+
+                if (typeof logActivity === 'function') {
+                    logActivity('PHOTO_FLYER_' + (index + 1), 'Nouvelle photo/flyer choisie pour cadre #' + (index + 1) + ' (' + file.name + ')', user);
+                }
+                renderHomePage();
+            } catch (err) {
+                alert(err.message || "Erreur lors du chargement de l'image.");
+            }
+        }
+
+        function handleDirectVideoFileChange(index, inputEl) {
+            const user = ensureAdminAccess();
+            if (!user || !inputEl || !inputEl.files || !inputEl.files[0]) return;
+
+            const file = inputEl.files[0];
+            const relativePath = 'video/' + file.name;
+            const slots = safeGetVideos();
+            if (!slots[index]) return;
+
+            slots[index].video = relativePath;
+            slots[index].actif = true;
+            if (!safeSaveVideos(slots)) return;
+
+            if (typeof logActivity === 'function') {
+                logActivity('VIDEO_PUB_' + (index + 1), 'Nouvelle vidéo choisie pour cadre #' + (index + 1) + ' (' + relativePath + ')', user);
+            }
+            renderHomePage();
+        }
+
+        function setVideoPathManually(index) {
+            const user = ensureAdminAccess();
+            if (!user) return;
+            const slots = safeGetVideos();
+            if (!slots[index]) return;
+
+            const current = slots[index].video || ('video/pub' + (index + 1) + '.mp4');
+            const nextPath = prompt(
+                'Entrez le chemin relatif de la vidéo dans le dossier video/ (ex: video/pub' + (index + 1) + '.mp4) :',
+                current
+            );
+            if (nextPath === null) return;
+            slots[index].video = nextPath.trim();
+            slots[index].actif = true;
+            if (!safeSaveVideos(slots)) return;
+
+            if (typeof logActivity === 'function') {
+                logActivity('CHEMIN_VIDEO_' + (index + 1), 'Chemin vidéo #' + (index + 1) + ' défini : ' + slots[index].video, user);
+            }
+            renderHomePage();
+        }
+
+        function openTextModal(type, index) {
+            if (!ensureAdminAccess()) return;
+            const list = type === 'flyer' ? safeGetFlyers() : safeGetVideos();
+            const item = list[index];
+            if (!item) return;
+
+            document.getElementById('metaSlotType').value = type;
+            document.getElementById('metaSlotIndex').value = String(index);
+            document.getElementById('textModalTitle').textContent = (type === 'flyer' ? 'Modifier Texte Flyer #' : 'Modifier Texte Vidéo #') + (index + 1);
+            document.getElementById('metaTitre').value = item.titre || '';
+            document.getElementById('metaDesc').value = item.description || '';
+            document.getElementById('textEditorModal').classList.remove('hidden');
+        }
+
+        function closeTextModal() {
+            document.getElementById('textEditorModal').classList.add('hidden');
+        }
+
+        function saveTextMetadata(e) {
+            e.preventDefault();
+            const user = ensureAdminAccess();
+            if (!user) return;
+
+            const type = document.getElementById('metaSlotType').value;
+            const idx = parseInt(document.getElementById('metaSlotIndex').value, 10);
+            const titre = document.getElementById('metaTitre').value.trim();
+            const desc = document.getElementById('metaDesc').value.trim();
+
+            if (type === 'flyer') {
+                const slots = safeGetFlyers();
+                if (!slots[idx]) return;
+                slots[idx].titre = titre;
+                slots[idx].description = desc;
+                safeSaveFlyers(slots);
+                if (typeof logActivity === 'function') {
+                    logActivity('TEXTE_FLYER_' + (idx + 1), 'Texte Flyer #' + (idx + 1) + ' modifié : ' + titre, user);
+                }
+            } else {
+                const slots = safeGetVideos();
+                if (!slots[idx]) return;
+                slots[idx].titre = titre;
+                slots[idx].description = desc;
+                safeSaveVideos(slots);
+                if (typeof logActivity === 'function') {
+                    logActivity('TEXTE_VIDEO_' + (idx + 1), 'Texte Vidéo #' + (idx + 1) + ' modifié : ' + titre, user);
+                }
+            }
+
+            closeTextModal();
+            renderHomePage();
+        }
+
+        function renderFiveFlyers() {
+            const grid = document.getElementById('fiveFlyersGrid');
+            if (!grid) return;
+
+            const slots = safeGetFlyers();
+            grid.innerHTML = slots.slice(0, 5).map(function (f, i) {
+                const num = i + 1;
+                const safeTitle = String(f.titre || ('Flyer #' + num)).replace(/"/g, '&quot;');
+                const safeCat = String(f.categorie || ('Flyer #' + num));
+                const safeDesc = String(f.description || '');
+                const safeImg = String(f.image || '').replace(/"/g, '&quot;');
+
+                return (
+                    '<article class="media-card">' +
+                        '<div>' +
+                            '<div id="flyerPreviewBox-' + i + '" class="flyer-frame" onclick="openFlyerLightbox(' + i + ')" title="Cliquer pour agrandir, déplacer et zoomer">' +
+                                '<span class="slot-badge-amber">ESPACE PHOTO / FLYER #' + num + '</span>' +
+                                (safeImg
+                                    ? '<img src="' + safeImg + '" alt="' + safeTitle + '" ' +
+                                           'onerror="this.style.display=\'none\'; document.getElementById(\'flyerFallback-' + i + '\').classList.remove(\'hidden\');">' +
+                                      '<div id="flyerFallback-' + i + '" class="hidden" style="padding:20px; text-align:center; font-size:12px; color:#cbd5e1;">' +
+                                          '<i class="fa-solid fa-image" style="font-size:24px; color:#fbbf24; display:block; margin-bottom:6px;"></i>' +
+                                          '<div style="font-weight:800; color:#ffffff;">Cadre Récepteur Flyer #' + num + '</div>' +
+                                          '<div style="font-size:11px; color:#94a3b8;">Cliquez sur "Choisir Photo / Flyer #' + num + '"</div>' +
+                                      '</div>'
+                                    : '<div style="padding:20px; text-align:center; font-size:12px; color:#cbd5e1;">' +
+                                          '<i class="fa-solid fa-image" style="font-size:24px; color:#fbbf24; display:block; margin-bottom:6px;"></i>' +
+                                          '<div style="font-weight:800; color:#ffffff;">Cadre Récepteur Flyer #' + num + '</div>' +
+                                          '<div style="font-size:11px; color:#94a3b8;">Cliquez sur "Choisir Photo / Flyer #' + num + '"</div>' +
+                                      '</div>') +
+                            '</div>' +
+                            '<div class="card-body">' +
+                                '<div class="card-cat">' + safeCat + '</div>' +
+                                '<h3 class="card-title">' + safeTitle + '</h3>' +
+                                '<p class="card-desc">' + safeDesc + '</p>' +
+                            '</div>' +
+                        '</div>' +
+                        '<div class="card-footer-box">' +
+                            '<input type="file" id="flyerFileInput-' + i + '" accept="image/*" class="hidden" onchange="handleDirectFlyerFileChange(' + i + ', this)">' +
+                            '<div class="card-btn-row">' +
+                                '<button type="button" onclick="triggerFlyerPicker(' + i + ')" class="btn-pick-flyer">' +
+                                    '<i class="fa-solid fa-camera"></i>' +
+                                    '<span>Choisir Photo / Flyer #' + num + '</span>' +
+                                '</button>' +
+                                '<button type="button" onclick="openFlyerLightbox(' + i + ')" title="Agrandir / Déplacer / Zoomer" class="btn-edit-small">' +
+                                    '<i class="fa-solid fa-magnifying-glass-plus"></i>' +
+                                '</button>' +
+                                '<button type="button" onclick="openTextModal(\'flyer\', ' + i + ')" title="Modifier titre/texte" class="btn-edit-small">' +
+                                    '<i class="fa-solid fa-pen"></i>' +
+                                '</button>' +
+                            '</div>' +
+                            '<div class="card-meta-row">' +
+                                '<a href="inscription.html">S\'inscrire &rarr;</a>' +
+                                '<span>Emplacement #' + num + '</span>' +
+                            '</div>' +
+                        '</div>' +
+                    '</article>'
+                );
+            }).join('');
+        }
+
+        function renderThreeVideos() {
+            const grid = document.getElementById('threeVideosGrid');
+            if (!grid) return;
+
+            const slots = safeGetVideos();
+            grid.innerHTML = slots.slice(0, 3).map(function (v, i) {
+                const num = i + 1;
+                const safeTitle = String(v.titre || ('Vidéo Pub #' + num)).replace(/"/g, '&quot;');
+                const safeDesc = String(v.description || '');
+                const safeSrc = String(v.video || '').replace(/"/g, '&quot;');
+
+                return (
+                    '<article class="media-card">' +
+                        '<div>' +
+                            '<div id="videoPreviewBox-' + i + '" class="video-frame">' +
+                                '<span class="slot-badge-cyan">ESPACE VIDÉO #' + num + ' • AUTOPLAY</span>' +
+                                '<video src="' + safeSrc + '" autoplay muted loop playsinline controls preload="metadata" ' +
+                                       'onerror="this.style.display=\'none\'; document.getElementById(\'videoFallback-' + i + '\').classList.remove(\'hidden\');"></video>' +
+                                '<div id="videoFallback-' + i + '" class="hidden" style="padding:20px; text-align:center; font-size:12px; color:#cbd5e1;">' +
+                                    '<i class="fa-solid fa-film" style="font-size:24px; color:#22d3ee; display:block; margin-bottom:6px;"></i>' +
+                                    '<div style="font-weight:800; color:#ffffff;">Cadre Récepteur Vidéo #' + num + '</div>' +
+                                    '<div style="font-size:11px; color:#94a3b8;">Cliquez sur "Choisir Vidéo #' + num + '" ou "Chemin"</div>' +
+                                '</div>' +
+                            '</div>' +
+                            '<div class="card-body">' +
+                                '<h3 class="card-title">' + safeTitle + '</h3>' +
+                                '<p class="card-desc">' + safeDesc + '</p>' +
+                                '<div class="card-path">' + (safeSrc || 'Aucun chemin') + '</div>' +
+                            '</div>' +
+                        '</div>' +
+                        '<div class="card-footer-box">' +
+                            '<input type="file" id="videoFileInput-' + i + '" accept="video/*" class="hidden" onchange="handleDirectVideoFileChange(' + i + ', this)">' +
+                            '<div class="card-btn-row">' +
+                                '<button type="button" onclick="triggerVideoPicker(' + i + ')" class="btn-pick-video">' +
+                                    '<i class="fa-solid fa-video" style="color:#fbbf24;"></i>' +
+                                    '<span>Choisir Vidéo #' + num + '</span>' +
+                                '</button>' +
+                                '<button type="button" onclick="openVideoLightbox(' + i + ')" title="Agrandir / Plein Écran / Déplacer / Zoomer Vidéo" class="btn-edit-small">' +
+                                    '<i class="fa-solid fa-expand"></i>' +
+                                '</button>' +
+                                '<button type="button" onclick="setVideoPathManually(' + i + ')" title="Définir chemin video/..." class="btn-path-small">' +
+                                    'Chemin' +
+                                '</button>' +
+                                '<button type="button" onclick="openTextModal(\'video\', ' + i + ')" title="Modifier titre/texte" class="btn-edit-small">' +
+                                    '<i class="fa-solid fa-pen"></i>' +
+                                '</button>' +
+                            '</div>' +
+                        '</div>' +
+                    '</article>'
+                );
+            }).join('');
+        }
+
+        function renderActivityLog() {
+            const tbody = document.getElementById('activityLogBody');
+            if (!tbody) return;
+            try {
+                const logs = typeof getActivityLogs === 'function' ? getActivityLogs() : [];
+                if (!Array.isArray(logs) || logs.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="5" style="padding:16px; text-align:center; color:#94a3b8;">Aucune activité enregistrée pour le moment.</td></tr>';
+                    return;
+                }
+                tbody.innerHTML = logs.slice(0, 15).map(function (row) {
+                    return (
+                        '<tr>' +
+                            '<td style="white-space:nowrap; color:#475569;">' + (row.date || '') + '</td>' +
+                            '<td style="font-weight:600; color:#0f172a;">' + (row.utilisateur || 'Visiteur') + '</td>' +
+                            '<td><span style="padding:2px 8px; border-radius:4px; background:#f1f5f9; color:#334155; font-weight:700;">' + (row.role || 'PUBLIC') + '</span></td>' +
+                            '<td style="font-weight:700; color:#1d4ed8;">' + (row.action || '') + '</td>' +
+                            '<td style="color:#475569;">' + (row.details || '') + '</td>' +
+                        '</tr>'
+                    );
+                }).join('');
+            } catch (_) {
+                tbody.innerHTML = '';
+            }
+        }
+
+        function renderHomePage() {
+            renderFiveFlyers();
+            renderThreeVideos();
+            renderActivityLog();
+
+            const user = typeof getActiveUser === 'function' ? getActiveUser() : null;
+            const loginBtn = document.getElementById('navLoginBtn');
+            const logoutBtn = document.getElementById('navLogoutBtn');
+            const sessionInfo = document.getElementById('currentSessionInfo');
+            const lastLogoutEl = document.getElementById('lastLogoutInfo');
+
+            if (user && (user.nom || user.matricule)) {
+                if (loginBtn) loginBtn.classList.add('hidden');
+                if (logoutBtn) logoutBtn.classList.remove('hidden');
+                if (sessionInfo) {
+                    sessionInfo.innerHTML = '<span style="color:#34d399;">&bull; Connecté :</span> ' +
+                        (user.nom || 'Utilisateur') + ' (' + (user.matricule || '') + ') &bull; <span style="color:#fcd34d;">Rôle : ' + (user.role || '') + '</span>';
+                }
+            } else {
+                if (loginBtn) loginBtn.classList.remove('hidden');
+                if (logoutBtn) logoutBtn.classList.add('hidden');
+                if (sessionInfo) {
+                    sessionInfo.innerHTML = '<span style="color:#94a3b8;">Statut : Visiteur public (5 Flyers &amp; 3 Vidéos publics • Connexion Admin requise pour choisir/changer un média).</span>';
+                }
+            }
+
+            if (lastLogoutEl) {
+                try {
+                    const lastLogout = typeof getLastLogout === 'function' ? getLastLogout() : null;
+                    lastLogoutEl.textContent = lastLogout
+                        ? 'Dernière déconnexion : ' + (lastLogout.nom || lastLogout.matricule || '') + ' (' + (lastLogout.date || '') + ')'
+                        : '';
+                } catch (_) {
+                    lastLogoutEl.textContent = '';
+                }
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            renderHomePage();
+            initLightboxPanAndZoom();
+        });
+    </script>
+</body>
+</html>

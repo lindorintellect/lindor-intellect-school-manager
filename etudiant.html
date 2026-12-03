@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espace Étudiant — Bulletin & Carte | Lindor Intellect Info Tech</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-100 min-h-screen flex flex-col">
+
+    <header class="glass-nav text-white py-4 px-4 no-print">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+            <a href="dashboard.html" class="font-extrabold text-base flex items-center gap-2">
+                <i class="fa-solid fa-arrow-left text-cyan-400"></i>
+                <span>ESPACE ÉTUDIANT • <span class="text-cyan-400">BULLETIN & CARTE</span></span>
+            </a>
+            <div class="flex gap-3 text-xs font-bold">
+                <a href="index.html" class="hover:text-cyan-400">Accueil</a>
+                <a href="dashboard.html" class="hover:text-cyan-400">Dashboard</a>
+                <button onclick="window.print()" class="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold">
+                    <i class="fa-solid fa-print mr-1"></i>Imprimer / PDF
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto w-full px-4 py-10 flex-grow">
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+
+            <!-- Bulletin de Notes -->
+            <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm print-area">
+                <div class="flex flex-wrap items-center justify-between border-b-2 border-slate-200 pb-4 mb-6 gap-3">
+                    <div>
+                        <div class="text-[11px] font-extrabold uppercase tracking-wider text-blue-600">LINDOR INTELLECT INFO TECH | DIGITAL INNOVATION</div>
+                        <h1 class="text-2xl font-extrabold text-slate-900">Bulletin de Notes Officiel</h1>
+                        <p class="text-xs text-slate-500">Village Hall, Rue Buteau, Faustin 1er, Delmas 75 • Tél : 48 58 25 23</p>
+                    </div>
+                    <div class="text-right">
+                        <span class="px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-extrabold">2026 - 2027</span>
+                        <div id="bulletinStudentName" class="text-sm font-extrabold text-slate-900 mt-1"></div>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead>
+                            <tr class="bg-slate-50 text-slate-600 text-xs uppercase">
+                                <th class="py-3 px-4 rounded-l-lg">Matière / Module</th>
+                                <th class="py-3 px-4 text-center">Intra (/100)</th>
+                                <th class="py-3 px-4 text-center">Examen (/100)</th>
+                                <th class="py-3 px-4 text-center">Moyenne</th>
+                                <th class="py-3 px-4 rounded-r-lg text-right">Mention</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentGradesBody" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+
+                <div class="mt-6 p-4 rounded-xl bg-slate-900 text-white flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs uppercase text-slate-400 font-bold">Moyenne Générale :</span>
+                        <span id="generalAverageDisplay" class="text-2xl font-black text-cyan-400 ml-2">0.00 / 100</span>
+                    </div>
+                    <div id="decisionBadge" class="px-3.5 py-1.5 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-extrabold"></div>
+                </div>
+            </div>
+
+            <!-- Carte d'Étudiant Numérique -->
+            <div class="lg:col-span-4 space-y-5">
+                <div class="bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 text-white rounded-2xl p-6 shadow-xl border border-cyan-500/30 print-area">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
+                        <span class="text-xs font-extrabold tracking-wider text-cyan-400">CARTE D'ÉTUDIANT</span>
+                        <span class="text-[11px] font-bold text-amber-400">2026 - 2027</span>
+                    </div>
+
+                    <div class="flex items-center gap-4 mb-5">
+                        <div class="w-16 h-16 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center text-2xl text-amber-400 shrink-0">
+                            <i class="fa-solid fa-user-graduate"></i>
+                        </div>
+                        <div>
+                            <div id="idCardName" class="font-extrabold text-base leading-snug"></div>
+                            <div id="idCardMatricule" class="text-xs font-mono text-cyan-400 mt-0.5"></div>
+                            <div id="idCardFiliere" class="text-xs text-slate-300 mt-0.5"></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white/5 border border-white/10 rounded-xl p-3.5 flex items-center justify-between text-xs">
+                        <div>
+                            <div class="text-slate-400">Campus Delmas 75</div>
+                            <div class="font-bold text-emerald-400 mt-0.5">Étudiant Régulier</div>
+                        </div>
+                        <div class="bg-white p-2 rounded-lg text-slate-950 text-2xl">
+                            <i class="fa-solid fa-qrcode"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <button onclick="window.print()" class="no-print w-full py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-sm shadow-md transition">
+                    <i class="fa-solid fa-print mr-2 text-cyan-400"></i>Imprimer Bulletin & Carte
+                </button>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="bg-slate-950 text-slate-400 text-xs py-6 px-4 mt-auto text-center no-print">
+        © 2026 LINDOR INTELLECT INFO TECH | DIGITAL INNOVATION — Tél : 48 58 25 23
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const students = DB.getStudents();
+            const currentStudent = students[0] || {
+                matricule: 'LIIT-2026-1001',
+                nom: 'Genelus Esthère',
+                filiere: 'Formation informatique en 9 mois'
+            };
+
+            document.getElementById('bulletinStudentName').textContent = `${currentStudent.nom} (${currentStudent.matricule})`;
+            document.getElementById('idCardName').textContent = currentStudent.nom;
+            document.getElementById('idCardMatricule').textContent = currentStudent.matricule;
+            document.getElementById('idCardFiliere').textContent = currentStudent.filiere;
+
+            const grades = DB.getGrades();
+            let totalAvg = 0;
+
+            document.getElementById('studentGradesBody').innerHTML = grades.map(g => {
+                const avg = ((Number(g.intra) + Number(g.exam)) / 2).toFixed(1);
+                totalAvg += parseFloat(avg);
+                const mention = avg >= 90 ? 'Excellent' : avg >= 80 ? 'Très Bien' : avg >= 70 ? 'Bien' : 'Passable';
+
+                return `
+                    <tr>
+                        <td class="py-3 px-4 font-bold text-slate-900">${g.matiere}</td>
+                        <td class="py-3 px-4 text-center">${g.intra}</td>
+                        <td class="py-3 px-4 text-center">${g.exam}</td>
+                        <td class="py-3 px-4 text-center font-extrabold text-blue-700">${avg}</td>
+                        <td class="py-3 px-4 text-right">
+                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">${mention}</span>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            const generalAvg = grades.length ? (totalAvg / grades.length).toFixed(2) : '0.00';
+            document.getElementById('generalAverageDisplay').textContent = `${generalAvg} / 100`;
+            document.getElementById('decisionBadge').textContent = parseFloat(generalAvg) >= 70 ? 'Admis(e) — Validé' : 'Rattrapage requis';
+        });
+    </script>
+</body>
+</html>

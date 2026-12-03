@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://TON-LIEN-SITE-LA.netlify.app/sitemap.xml
