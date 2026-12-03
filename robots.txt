@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://TON-LIEN-SITE-LA.netlify.app/sitemap.xml
+Sitemap: https://lindorintellect.github.io/lindor-intellect-school-manager/sitemap.xml
